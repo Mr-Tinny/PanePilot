@@ -1,0 +1,107 @@
+# Stage PanePilot-VERSION-Portable.zip and release-notes-VERSION.md together, based on main.
+# Push to check/portable-VERSION to test, or publish/portable-VERSION to test and release.
+# Update portable-version.txt and README on main after the public download passes verification.
+name: Test and release PanePilot Portable
+on:
+  push:
+    branches:
+      - 'check/portable-*'
+      - 'publish/portable-*'
+
+permissions:
+  contents: read
+concurrency:
+  group: portable-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  visual:
+    name: Two fullscreen players on Windows
+    runs-on: windows-2025
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.test.outputs.version }}
+      sha256: ${{ steps.test.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Ensure WebView2 Runtime is available
+        shell: pwsh
+        run: |
+          function Find-WebViewRuntime {
+            foreach ($base in ${env:ProgramFiles(x86)}, $env:ProgramFiles, $env:LOCALAPPDATA) {
+              if (Test-Path "$base/Microsoft/EdgeWebView/Application/*/msedgewebview2.exe") { return $true }
+            }
+            return $false
+          }
+          if (-not (Find-WebViewRuntime)) {
+            $installer = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebView2Setup.exe'
+            Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $installer
+            $setup = Start-Process -FilePath $installer -ArgumentList '/silent','/install' -WindowStyle Hidden -Wait -PassThru
+            if (-not (Find-WebViewRuntime)) { throw "WebView2 Runtime installation failed (exit $($setup.ExitCode))" }
+          }
+      - name: Check the title bars and volume on the packaged app
+        id: test
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -notmatch '^(?:check|publish)/portable-([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)$') {
+            throw "Expected a four-part portable version in the branch name"
+          }
+          $version = $Matches[1]
+          $archive = "PanePilot-$version-Portable.zip"
+          Get-Item -LiteralPath "release-notes-$version.md" -ErrorAction Stop | Out-Null
+          $digest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          ./release-tests/Test-Portable.ps1 -Archive $archive -Version $version
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "sha256=$digest" >> $env:GITHUB_OUTPUT
+
+  publish:
+    name: Publish the tested ZIP
+    needs: visual
+    if: ${{ success() && startsWith(github.ref_name, 'publish/portable-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.visual.outputs.version }}
+      SHA256: ${{ needs.visual.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify the candidate and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="PanePilot-$VERSION-Portable.zip"
+          tag="portable-v$VERSION"
+          printf '%s  %s\n' "$SHA256" "$archive" | sha256sum --check
+          if ! gh release view "$tag" --json id > /dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --draft --title "PanePilot Portable $VERSION" --notes-file "release-notes-$VERSION.md"
+          fi
+          release=$(gh release view "$tag" --json databaseId,isDraft,targetCommitish)
+          id=$(jq -r .databaseId <<< "$release")
+          draft=$(jq -r .isDraft <<< "$release")
+          if [[ "$draft" == true ]]; then
+            [[ "$(jq -r .targetCommitish <<< "$release")" == "$GITHUB_SHA" ]]
+            if ! gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$archive"; then
+              gh release upload "$tag" "$archive"
+            fi
+          fi
+          digest=$(gh api "repos/$GH_REPO/releases/$id/assets" | jq -r --arg n "$archive" '.[] | select(.name == $n) | .digest')
+          [[ "$digest" == "sha256:$SHA256" ]]
+          if [[ "$draft" == true ]]; then
+            gh release edit "$tag" --draft=false --latest
+          fi
+      - name: Download and verify the public ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --max-time 60 \
+            "https://github.com/$GH_REPO/releases/download/portable-v$VERSION/PanePilot-$VERSION-Portable.zip" -o public.zip
+          printf '%s  %s\n' "$SHA256" public.zip | sha256sum --check
+          unzip -tq public.zip
