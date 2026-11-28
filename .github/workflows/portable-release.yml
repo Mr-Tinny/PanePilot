@@ -52,9 +52,18 @@ jobs:
           $archive = "PanePilot-$version-Portable.zip"
           Get-Item -LiteralPath "release-notes-$version.md" -ErrorAction Stop | Out-Null
           $digest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
-          ./release-tests/Test-Portable.ps1 -Archive $archive -Version $version
+          $screenshot = Join-Path $env:RUNNER_TEMP "PanePilot-$version-fullscreen-failure-$env:GITHUB_RUN_ATTEMPT.png"
+          ./release-tests/Test-Portable.ps1 -Archive $archive -Version $version -FailureScreenshot $screenshot
           "version=$version" >> $env:GITHUB_OUTPUT
           "sha256=$digest" >> $env:GITHUB_OUTPUT
+      - name: Attach the fullscreen failure screenshot
+        if: ${{ failure() && steps.test.outcome == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/PanePilot-*-fullscreen-failure-${{ github.run_attempt }}.png
+          archive: false
+          if-no-files-found: warn
+          retention-days: 14
 
   publish:
     name: Publish the tested ZIP
