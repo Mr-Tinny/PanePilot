@@ -38,12 +38,70 @@ partial class WorkspaceCommandsTest {
                 result = 0;
             } catch (Exception error) {
                 Console.Error.WriteLine(error);
+                try {
+                    SaveFailureScreenshot(args[2]);
+                } catch (Exception captureError) {
+                    Console.Error.WriteLine("Could not save the failure screenshot: " + captureError.Message);
+                }
             } finally {
                 desk.Close();
             }
         };
         Application.Run(desk);
         return result;
+    }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    static extern bool PrintWindow(IntPtr window, IntPtr target, uint flags);
+    [DllImport("gdi32.dll", SetLastError = true)]
+    static extern bool BitBlt(IntPtr dest, int x, int y, int width, int height, IntPtr source, int sx, int sy, uint operation);
+
+    static void CopyLiveWindow(Graphics target) {
+        var source = GetDC(desk.Handle);
+        if (source == IntPtr.Zero) throw new InvalidOperationException("Cannot read the test window.");
+        try {
+            var dest = target.GetHdc();
+            try {
+                const uint SourceCopy = 0x00CC0020;
+                if (!BitBlt(dest, 0, 0, desk.ClientSize.Width, desk.ClientSize.Height, source, 0, 0, SourceCopy))
+                    throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+            } finally { target.ReleaseHdc(dest); }
+        } finally { ReleaseDC(desk.Handle, source); }
+    }
+
+    static void SaveFailureScreenshot(string path) {
+        var size = desk.ClientSize;
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        using (var live = new Bitmap(size.Width, size.Height))
+        using (var titleAreas = new Region())
+        using (var image = new Bitmap(size.Width, size.Height)) {
+            titleAreas.MakeEmpty();
+            // PrintWindow includes the GPU video but repaints the title bars. Preserve their live pixels first.
+            using (var graphics = Graphics.FromImage(live)) {
+                CopyLiveWindow(graphics);
+                foreach (var pane in desk.MdiChildren.Where(p => p.Visible)) {
+                    var field = pane.GetType().GetField("footer", Members);
+                    var title = field == null ? null : field.GetValue(pane) as ToolStrip;
+                    if (title == null || !title.Visible) continue;
+                    var origin = desk.PointToClient(title.PointToScreen(Point.Empty));
+                    titleAreas.Union(new Rectangle(origin, title.ClientSize));
+                }
+            }
+            using (var graphics = Graphics.FromImage(image)) {
+                // Read the composited client window directly, even when another app covers the test.
+                var dest = graphics.GetHdc();
+                try {
+                    const uint ClientOnly = 1, RenderFullContent = 2;
+                    if (!PrintWindow(desk.Handle, dest, ClientOnly | RenderFullContent)) {
+                        titleAreas.MakeInfinite(); // Fall back to the window's original surface.
+                    }
+                } finally { graphics.ReleaseHdc(dest); }
+                graphics.Clip = titleAreas;
+                graphics.DrawImageUnscaled(live, 0, 0);
+            }
+            image.Save(path, System.Drawing.Imaging.ImageFormat.Png);
+        }
+        Console.WriteLine("Saved {0} x {1} failure screenshot: {2}", size.Width, size.Height, path);
     }
 
     static void Check(bool condition, string message) {
