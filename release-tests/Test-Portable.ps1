@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string] $Archive,
-    [Parameter(Mandatory)][version] $Version
+    [Parameter(Mandatory)][version] $Version,
+    [string] $FailureScreenshot = "PanePilot-$Version-fullscreen-failure-$([guid]::NewGuid().ToString('N')).png"
 )
 $ErrorActionPreference = 'Stop'
 $zip = Get-Item -LiteralPath $Archive
@@ -20,7 +21,8 @@ try {
         (Join-Path $PSScriptRoot 'CaptionTestHost.cs') (Join-Path $PSScriptRoot 'CaptionPaintTest.cs')
     if ($LASTEXITCODE -ne 0) { throw 'Could not compile the Windows visual test' }
 
-    & $testExe (Join-Path $scratch 'profile') (Join-Path $PSScriptRoot 'fixtures')
+    $screenshot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($FailureScreenshot)
+    & $testExe (Join-Path $scratch 'profile') (Join-Path $PSScriptRoot 'fixtures') $screenshot
     if ($LASTEXITCODE -ne 0) { throw "Two-pane visual test failed for $Version" }
 } finally {
     # Only remove this run's direct child of the working directory.

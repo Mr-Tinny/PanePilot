@@ -38,12 +38,32 @@ partial class WorkspaceCommandsTest {
                 result = 0;
             } catch (Exception error) {
                 Console.Error.WriteLine(error);
+                try {
+                    SaveFailureScreenshot(args[2]);
+                } catch (Exception captureError) {
+                    Console.Error.WriteLine("Could not save the failure screenshot: " + captureError.Message);
+                }
             } finally {
                 desk.Close();
             }
         };
         Application.Run(desk);
         return result;
+    }
+
+    static void SaveFailureScreenshot(string path) {
+        // Capture the displayed client pixels before closing or repainting either pane.
+        var bounds = Rectangle.Intersect(desk.RectangleToScreen(desk.ClientRectangle), SystemInformation.VirtualScreen);
+        if (bounds.IsEmpty || bounds.Width <= 0 || bounds.Height <= 0)
+            throw new InvalidOperationException("The test window has no visible client area.");
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        using (var image = new Bitmap(bounds.Width, bounds.Height)) {
+            using (var graphics = Graphics.FromImage(image)) {
+                graphics.CopyFromScreen(bounds.Location, Point.Empty, bounds.Size);
+            }
+            image.Save(path, System.Drawing.Imaging.ImageFormat.Png);
+        }
+        Console.WriteLine("Saved {0} x {1} failure screenshot: {2}", bounds.Width, bounds.Height, path);
     }
 
     static void Check(bool condition, string message) {
