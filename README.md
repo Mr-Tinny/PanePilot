@@ -1,6 +1,6 @@
 # PanePilot
 
-**[Download PanePilot Portable 1.0.0.38 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.38/PanePilot-1.0.0.38-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.39 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.39/PanePilot-1.0.0.39-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side. Each pane has its own address, volume, mute, and retry controls.
 
@@ -66,6 +66,6 @@ Under **Settings**, clear **Use hardware acceleration**, close every PanePilot w
 
 ## Watch in fullscreen
 
-Use the slider beside the pane title to adjust a player in fullscreen. In a three-stream layout, the lower stream has its title below the picture. In PanePilot's **F11** mode, hover near the top to see the selected stream's name, slider, and volume percentage. The controls stay visible while you drag.
+In player fullscreen, click the speaker beside the title-bar volume slider to mute that pane. Click again to hear it at the same level. The lower stream in a three-stream layout has these controls below its picture. In **F11** fullscreen, move the pointer near the top to reach the active pane’s speaker and slider. The controls stay visible while you drag. When **Audio follows Focus** controls the mix, the speaker shows the pane’s status.
 
 Choose **View → Fullscreen (theater mode)** or press **F11**. Move the pointer into the top band to reveal the controls. They stay open while you drag the volume slider or use a menu. Hold **Alt** to see the pane numbers over the videos. Release **Alt** to hide the numbers. Choose **Focus pane** or press **Alt+1**, **Alt+2**, or **Alt+3** on the number row to feature a stream. The same shortcuts work in windowed mode. See the assignments under **View** → **Focus pane**. Each stream keeps its number when you switch Focus or reopen the layout. A new pane takes the lowest free number. Hover near the vertical split and drag to resize the columns. With three streams, the two smaller videos meet in the middle of the right column. Press **Esc** or **F11** to return to your previous window and layout.
