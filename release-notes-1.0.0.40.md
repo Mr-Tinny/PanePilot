@@ -1,0 +1,4 @@
+- Fixed the pale flash when the pointer crosses the title of a fullscreen player or its volume controls.
+- Choose Classic dark, Midnight blue, or Forest green under Settings → Theme. The theme applies while you watch and is remembered across sessions.
+- The main address box and each pane suggest up to six recently visited pages as you type. Pick a match with the mouse or the arrow keys and Enter. Escape dismisses the list. Clear local history under Settings → Clear recent addresses.
+- Clicking into an address box selects its entire URL. A second click places the caret, and a drag selects a range.
