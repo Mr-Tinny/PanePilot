@@ -53,7 +53,7 @@ jobs:
           Get-Item -LiteralPath "release-notes-$version.md" -ErrorAction Stop | Out-Null
           $digest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
           $screenshot = Join-Path $env:RUNNER_TEMP "PanePilot-$version-fullscreen-failure-$env:GITHUB_RUN_ATTEMPT.png"
-          ./release-tests/Test-Portable.ps1 -Archive $archive -Version $version -FailureScreenshot $screenshot
+          ./release-tests/Test-Portable.ps1 -Archive $archive -Version $version -FailureScreenshot $screenshot -TestBackgroundHover
           "version=$version" >> $env:GITHUB_OUTPUT
           "sha256=$digest" >> $env:GITHUB_OUTPUT
       - name: Attach the fullscreen failure screenshot

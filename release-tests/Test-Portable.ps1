@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory)][string] $Archive,
     [Parameter(Mandatory)][version] $Version,
-    [string] $FailureScreenshot = "PanePilot-$Version-fullscreen-failure-$([guid]::NewGuid().ToString('N')).png"
+    [string] $FailureScreenshot = "PanePilot-$Version-fullscreen-failure-$([guid]::NewGuid().ToString('N')).png",
+    [switch] $TestBackgroundHover
 )
 $ErrorActionPreference = 'Stop'
 $zip = Get-Item -LiteralPath $Archive
@@ -18,11 +19,13 @@ try {
     $core = Join-Path $app 'Microsoft.Web.WebView2.Core.dll'
     $forms = Join-Path $app 'Microsoft.Web.WebView2.WinForms.dll'
     & $compiler /nologo /target:exe /platform:x64 /optimize+ /codepage:65001 "/r:$core" "/r:$forms" "/out:$testExe" `
-        (Join-Path $PSScriptRoot 'CaptionTestHost.cs') (Join-Path $PSScriptRoot 'CaptionPaintTest.cs')
+        (Join-Path $PSScriptRoot 'CaptionTestHost.cs') (Join-Path $PSScriptRoot 'CaptionPaintTest.cs') (Join-Path $PSScriptRoot 'BackgroundHoverTest.cs')
     if ($LASTEXITCODE -ne 0) { throw 'Could not compile the Windows visual test' }
 
     $screenshot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($FailureScreenshot)
-    & $testExe (Join-Path $scratch 'profile') (Join-Path $PSScriptRoot 'fixtures') $screenshot
+    $options = @()
+    if ($TestBackgroundHover) { $options += '--test-background-hover' }
+    & $testExe (Join-Path $scratch 'profile') (Join-Path $PSScriptRoot 'fixtures') $screenshot @options
     if ($LASTEXITCODE -ne 0) { throw "Two-pane visual test failed for $Version" }
 } finally {
     # Only remove this run's direct child of the working directory.

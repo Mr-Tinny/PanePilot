@@ -19,6 +19,7 @@ partial class WorkspaceCommandsTest {
     [STAThread]
     static int Main(string[] args) {
         Application.EnableVisualStyles();
+        if(args.Length==3 && args[0]=="--focus-peer")return RunFocusPeer(args);
         string profile = Path.GetFullPath(args[0]);
         fixture = Path.GetFullPath(args[1]);
         Directory.CreateDirectory(profile);
@@ -35,6 +36,8 @@ partial class WorkspaceCommandsTest {
         desk.Shown += async (s, e) => {
             try {
                 await TestCaptionPaint();
+                // The real-pointer test runs on an isolated hosted desktop.
+                if(args.Length>3 && args[3]=="--test-background-hover")await TestBackgroundHover();
                 result = 0;
             } catch (Exception error) {
                 Console.Error.WriteLine(error);
