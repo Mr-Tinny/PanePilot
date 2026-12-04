@@ -12,6 +12,33 @@ partial class WorkspaceCommandsTest {
     [DllImport("user32.dll")]static extern int ReleaseDC(IntPtr hwnd,IntPtr dc);
     [DllImport("gdi32.dll")]static extern uint GetPixel(IntPtr dc,int x,int y);
     static bool HasSystemTitle(Form p){return (WindowStyle(p.Handle,-16)&NativeCaption)==NativeCaption;}
+    static async Task CheckTitleHover(Form pane){
+        var strip=(ToolStrip)Field(pane,"footer");
+        var title=strip.Items.OfType<ToolStripButton>().First();
+        var at=new Point(title.Bounds.Left+title.Width/2,title.Bounds.Top+title.Height/2);
+        var dc=GetDC(strip.Handle);
+        try{
+            for(int pass=0;pass<3;pass++){
+                SendMessage(strip.Handle,0x200,IntPtr.Zero,Pack(at));
+                title.Select(); // WinForms also uses this selected state for a pointer over the item.
+                strip.Update();
+                Check(title.Selected,"test did not hover the pane title: enabled="+title.Enabled+" visible="+title.Visible+" width="+title.Width);
+                int bright=0,samples=0;
+                for(int x=title.Bounds.Left+title.Width/3;x<title.Bounds.Right-3;x+=4){
+                    for(int y=title.Bounds.Top+3;y<title.Bounds.Bottom-2;y+=3){
+                        uint pixel=GetPixel(dc,x,y);
+                        if(pixel==0xffffffff)continue;
+                        samples++;
+                        if((pixel&255)>125&&((pixel>>8)&255)>125&&((pixel>>16)&255)>125)bright++;
+                    }
+                }
+                Console.WriteLine("Hovered title: {0}/{1} light samples",bright,samples);
+                Check(samples>0&&bright<samples/6,"hover painted a light background across the fullscreen title");
+                SendMessage(strip.Handle,0x2a3,IntPtr.Zero,IntPtr.Zero);
+                await Task.Delay(30);
+            }
+        }finally{ReleaseDC(strip.Handle,dc);}
+    }
     static void InspectLiveTitle(Form pane){
         var strip=(ToolStrip)Field(pane,"footer");Check(strip.Visible&&TitleLevel(pane).Visible,"missing title controls");
         var dc=GetDC(strip.Handle);int light=0,dark=0,samples=0;
@@ -39,6 +66,7 @@ partial class WorkspaceCommandsTest {
         await View(a).ExecuteScriptAsync("window.originalPlayer=v");await View(b).ExecuteScriptAsync("window.originalPlayer=v");
         a.Activate();await PlayerFullscreen(a,true);
         b.Activate();await PlayerFullscreen(b,true);
+        await CheckTitleHover(b);
         foreach(var p in new[]{a,b,a,b}){
             p.Activate();View(p).Focus();await Task.Delay(80);
             p.Text="Playing "+((Uri)p.Tag).Query;
