@@ -1,6 +1,6 @@
 # PanePilot
 
-**[Download PanePilot Portable 1.0.0.39 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.39/PanePilot-1.0.0.39-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.40 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.40/PanePilot-1.0.0.40-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side. Each pane has its own address, volume, mute, and retry controls.
 
@@ -11,6 +11,12 @@ Watch multiple streams side by side. Each pane has its own address, volume, mute
 3. Paste a stream URL and select **Open page**. Repeat for another stream, then select **Tile** to arrange them.
 
 The `PanePilotSetup.exe` and `PanePilot.exe` files listed in the repository root belong to the older installer-based version. Use the portable ZIP linked above.
+
+## Themes and address bars
+
+Choose **Settings → Theme** for **Classic dark**, **Midnight blue**, or **Forest green**. PanePilot applies the colors to open panes and remembers the theme.
+
+Click into either address bar to select the whole URL. Click again to place the caret, or drag to select a range. Start typing part of an address or page title to see up to six matches from the last 100 distinct web pages visited in PanePilot. Click a match, or press **Down** and **Enter**. **Esc** dismisses the list. The main address bar opens the page in a new pane. A pane’s address bar opens it in that pane. Use **Settings → Clear recent addresses** to clear this local history.
 
 ## Keyboard shortcuts and layout history
 
