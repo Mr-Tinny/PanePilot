@@ -1,0 +1,1 @@
+Choose how long the F11 menu stays visible after the pointer leaves under **Settings → Fullscreen menu hide delay**. The options are Immediately, 1.1 seconds (default), 3 seconds, and 5 seconds. Changes take effect in fullscreen and are remembered on the next launch. The menu stays available during a slider drag or while a dropdown is open.
