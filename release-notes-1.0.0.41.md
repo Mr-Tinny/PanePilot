@@ -1,0 +1,1 @@
+In F11 fullscreen, the top menu now fades in when you hover over the visible top edge of PanePilot while another application has keyboard focus. This also works when your other app is on a different monitor. Moving the pointer away fades the menu out again.
