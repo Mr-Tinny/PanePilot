@@ -1,6 +1,6 @@
 # PanePilot
 
-**[Download PanePilot Portable 1.0.0.42 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.42/PanePilot-1.0.0.42-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.43 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.43/PanePilot-1.0.0.43-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side. Each pane has its own address, volume, mute, and retry controls.
 
@@ -64,7 +64,7 @@ Set the level with the pane slider or a supported player volume control. The two
 
 ## Share window audio in Discord
 
-If you can hear PanePilot but viewers hear silence, enable **Settings → Discord window-share audio**. Close every PanePilot window, reopen one copy, and start a new share of the **PanePilot** application window with sound enabled in Discord. The pane volume sliders, mute, and Audio follows Focus control the shared mix. You can use this setting with hardware acceleration on or off. To return to normal audio routing, clear the setting and restart PanePilot.
+Starting in 1.0.0.43, **Settings → Discord window-share audio** is enabled by default. In Discord, share the **PanePilot** application window and turn on **Sound** for that share. The pane volume sliders, mute, and Audio follows Focus control the shared mix. You can use this setting with hardware acceleration on or off. To switch it off, clear the setting, close all PanePilot windows, and reopen the app. PanePilot remembers that choice across restarts. Older versions recorded only the enabled state, so an upgrade with no stored choice uses the new default.
 
 ## Troubleshoot black video when screen sharing
 
