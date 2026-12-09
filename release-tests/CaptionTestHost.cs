@@ -35,7 +35,8 @@ partial class WorkspaceCommandsTest {
         int result = 1;
         desk.Shown += async (s, e) => {
             try {
-                await TestCaptionPaint();
+                if(args.Length==5 && args[3]=="--test-audio") await CheckAudioSetting(args[4]);
+                else await TestCaptionPaint();
                 // The real-pointer test runs on an isolated hosted desktop.
                 if(args.Length>3 && args[3]=="--test-background-hover")await TestBackgroundHover();
                 result = 0;

@@ -19,7 +19,7 @@ try {
     $core = Join-Path $app 'Microsoft.Web.WebView2.Core.dll'
     $forms = Join-Path $app 'Microsoft.Web.WebView2.WinForms.dll'
     & $compiler /nologo /target:exe /platform:x64 /optimize+ /codepage:65001 "/r:$core" "/r:$forms" "/out:$testExe" `
-        (Join-Path $PSScriptRoot 'CaptionTestHost.cs') (Join-Path $PSScriptRoot 'CaptionPaintTest.cs') (Join-Path $PSScriptRoot 'BackgroundHoverTest.cs')
+        (Join-Path $PSScriptRoot 'CaptionTestHost.cs') (Join-Path $PSScriptRoot 'CaptionPaintTest.cs') (Join-Path $PSScriptRoot 'BackgroundHoverTest.cs') (Join-Path $PSScriptRoot 'AudioTest.cs')
     if ($LASTEXITCODE -ne 0) { throw 'Could not compile the Windows visual test' }
 
     $screenshot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($FailureScreenshot)
@@ -27,6 +27,18 @@ try {
     if ($TestBackgroundHover) { $options += '--test-background-hover' }
     & $testExe (Join-Path $scratch 'profile') (Join-Path $PSScriptRoot 'fixtures') $screenshot @options
     if ($LASTEXITCODE -ne 0) { throw "Two-pane visual test failed for $Version" }
+    if ($Version -ge [version]'1.0.0.43') {
+        $profile = Join-Path $scratch 'audio-profile'
+        foreach ($state in @('on','off','again','legacy')) {
+            if ($state -eq 'legacy') {
+                $profile = Join-Path $scratch 'legacy-enabled'
+                New-Item -ItemType Directory -Path $profile | Out-Null
+                New-Item -ItemType File -Path (Join-Path $profile 'window-share-audio.enabled') | Out-Null
+            }
+            & $testExe $profile (Join-Path $PSScriptRoot 'fixtures') $screenshot --test-audio $state
+            if ($LASTEXITCODE -ne 0) { throw "Discord audio preference failed for $state on $Version" }
+        }
+    }
 } finally {
     # Only remove this run's direct child of the working directory.
     $resolved = Resolve-Path -LiteralPath $scratch -ErrorAction SilentlyContinue
