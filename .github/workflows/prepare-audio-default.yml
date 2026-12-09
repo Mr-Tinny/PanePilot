@@ -1,0 +1,46 @@
+name: Prepare audio-default build and Windows site captures
+on:
+  push:
+    branches: ['work/discord-default-43']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: windows-2025
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - shell: pwsh
+        name: Compile and test desktop audio preference
+        run: |
+          $zip='PanePilot-1.0.0.42-Portable.zip'
+          if((Get-FileHash $zip).Hash.ToLowerInvariant() -ne '09d96ea3ceb51484a2a767f1f0d408a0e905c3ef50ca5e347e61bab471457d99'){throw 'Wrong base package'}
+          Expand-Archive $zip "$env:RUNNER_TEMP/base"
+          $out="$env:RUNNER_TEMP/build"
+          ./release-prep/Build.ps1 "$env:RUNNER_TEMP/base/PanePilot" $out
+          ./release-prep/Test-Audio.ps1 "$out/PanePilot"
+          Compress-Archive -LiteralPath "$out/PanePilot" -DestinationPath 'PanePilot-1.0.0.43-Portable.zip'
+          ./release-tests/Test-Portable.ps1 -Archive 'PanePilot-1.0.0.43-Portable.zip' -Version '1.0.0.43' -TestBackgroundHover
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: validated-portable-43
+          path: PanePilot-1.0.0.43-Portable.zip
+          retention-days: 2
+  screenshots:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - name: Capture actual Windows app
+        shell: pwsh
+        run: |
+          Expand-Archive 'PanePilot-1.0.0.42-Portable.zip' "$env:RUNNER_TEMP/app"
+          Expand-Archive 'release-prep/fixtures.zip' 'release-prep/fixtures'
+          ./release-prep/Capture.ps1 "$env:RUNNER_TEMP/app/PanePilot" "$env:RUNNER_TEMP/shots"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: native-windows-screenshots
+          path: ${{ runner.temp }}/shots/
+          retention-days: 2
