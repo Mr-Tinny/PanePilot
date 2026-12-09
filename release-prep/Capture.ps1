@@ -12,7 +12,7 @@ if($LASTEXITCODE){throw "Capture host compilation failed"}
 $fixture=(Resolve-Path "$PSScriptRoot\fixtures").ProviderPath
 $fixturePage=Join-Path $fixture 'stream.html'
 [IO.File]::WriteAllText($fixturePage,([IO.File]::ReadAllText($fixturePage)).Replace("['Football','sample-1.jpg']", "['Soccer','sample-1.jpg']"))
-foreach($kind in @('sports','esports','live')){
+foreach($kind in @('windowed','fullscreen','open-streams')){
   & $hostExe "$env:RUNNER_TEMP\profile-$kind" $fixture $Out --capture $kind
   if($LASTEXITCODE){throw "Capture failed for $kind"}
 }

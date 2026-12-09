@@ -1,7 +1,7 @@
-name: Prepare audio-default build and Windows site captures
+name: Capture fullscreen and quick-start screenshots
 on:
   push:
-    branches: ['work/discord-default-43']
+    branches: ['preview/quick-start-fullscreen-43']
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,9 @@ jobs:
           Expand-Archive 'release-prep/fixtures.zip' 'release-prep/fixtures'
           ./release-prep/Capture.ps1 "$env:RUNNER_TEMP/app/PanePilot" "$env:RUNNER_TEMP/shots"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
         with:
-          name: native-windows-screenshots
+          if-no-files-found: warn
+          name: quick-start-fullscreen-screenshots
           path: ${{ runner.temp }}/shots/
           retention-days: 2

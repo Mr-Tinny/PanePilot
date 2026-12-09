@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
@@ -11,8 +12,51 @@ using Microsoft.Web.WebView2.Core;
 partial class WorkspaceCommandsTest {
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr window, out RectangleEdges rect);
     [StructLayout(LayoutKind.Sequential)] struct RectangleEdges { public int Left,Top,Right,Bottom; }
+    static async Task CaptureLineup(string outdir) {
+        Exception failure = null;
+        bool saved = false;
+        using(var timer = new System.Windows.Forms.Timer()) {
+            timer.Interval = 200;
+            timer.Tick += async (sender, args) => {
+                var dialog = Application.OpenForms.Cast<Form>().FirstOrDefault(f => f.Name == "StreamLineup");
+                if(dialog == null) return;
+                timer.Stop();
+                try {
+                    var input = (TextBox) Field(dialog,"paste");
+                    input.Text = "https://example.org/live/basketball" + Environment.NewLine + "https://example.org/live/soccer";
+                    dialog.GetType().GetMethod("Rebuild", Members).Invoke(dialog,null);
+                    var grid = (DataGridView) Field(dialog,"grid");
+                    Check(grid.Rows.Count==2,"Expected two previewed streams");
+                    grid.Rows[0].Cells["Player"].Value="Basketball";
+                    grid.Rows[1].Cells["Player"].Value="Soccer";
+                    grid.EndEdit();
+                    ((Button) Field(dialog,"open")).Focus();
+                    await Task.Delay(300);
+                    dialog.Update();
+                    RectangleEdges r;
+                    Check(GetWindowRect(dialog.Handle,out r),"Dialog bounds");
+                    using(var img=new Bitmap(r.Right-r.Left,r.Bottom-r.Top,PixelFormat.Format32bppRgb)){
+                        using(var g=Graphics.FromImage(img)){
+                            var h=g.GetHdc();
+                            try{Check(PrintWindow(dialog.Handle,h,2),"Dialog capture failed");}
+                            finally{g.ReleaseHdc(h);}
+                        }
+                        Directory.CreateDirectory(outdir);
+                        img.Save(Path.Combine(outdir,"open-streams.png"),ImageFormat.Png);
+                    }
+                    saved=true;
+                } catch(Exception e) { failure=e; }
+                finally { dialog.DialogResult=DialogResult.Cancel;dialog.Close(); }
+            };
+            timer.Start();
+            Call("PromptStreams");
+        }
+        if(failure!=null)throw failure;
+        Check(saved,"Dialog capture missing");
+    }
     static async Task CaptureExample(string example, string outdir) {
-        string[] ids=example=="sports"?new[]{"basketball","football"}:example=="esports"?new[]{"broadcast","pov","camera"}:new[]{"harbor","music"};
+        if(example=="open-streams"){ await CaptureLineup(outdir); return; }
+        string[] ids=new[]{"basketball","football","music"};
         desk.Width=1120;desk.Height=690;
         desk.ShowInTaskbar=true;
         var hooked=new HashSet<Form>();
@@ -30,6 +74,14 @@ partial class WorkspaceCommandsTest {
         }
         panes[0].Activate();
         Call("TilePages");
+        if(example=="fullscreen"){
+            var screen=Screen.FromControl(desk).Bounds;
+            Cursor.Position=new Point(screen.Left+screen.Width/2,screen.Top+screen.Height/2);
+            Call("SetTheater",true);
+            await Task.Delay(2300);
+            var overlay=(Form)Field(desk,"theaterControls");
+            Check(overlay == null || !overlay.Visible || overlay.Opacity < 0.03,"Fullscreen toolbar should be hidden");
+        }
         await Task.Delay(300);
         RectangleEdges r;Check(GetWindowRect(desk.Handle,out r),"window bounds");
         Directory.CreateDirectory(outdir);
