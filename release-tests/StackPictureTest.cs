@@ -3,7 +3,6 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
@@ -14,15 +13,16 @@ class StackPictureTest {
     static Type type;
     static Form desk;
     static object Call(string name,params object[] args){return type.GetMethod(name,Flags).Invoke(desk,args);}
-    static WebView2 Open(string name,int w,int h,string color){
-        var uri=new Uri("https://pictures.test/"+name);
-        Call("Open",uri,Rectangle.Empty,50,false,null);
-        var f=desk.MdiChildren.Single(p=>uri.Equals(p.Tag));var v=f.Controls.OfType<WebView2>().Single();
-        string html="<style>*{margin:0}body{background:black}video{width:100vw;height:100vh;object-fit:contain;display:block}</style><video id=v autoplay muted></video><script>const c=document.createElement('canvas');c.width="+w+";c.height="+h+";const g=c.getContext('2d');function draw(){g.fillStyle='"+color+"';g.fillRect(0,0,c.width,c.height)}draw();v.srcObject=c.captureStream(12);setInterval(draw,70)</script>";
-        Action attach=()=>{var core=v.CoreWebView2;core.AddWebResourceRequestedFilter(uri.AbsoluteUri,CoreWebView2WebResourceContext.Document);
-            core.WebResourceRequested+=(s,e)=>{if(e.Request.Uri==uri.AbsoluteUri)e.Response=core.Environment.CreateWebResourceResponse(new MemoryStream(Encoding.UTF8.GetBytes(html)),200,"OK","Content-Type: text/html");};};
-        if(v.CoreWebView2!=null){attach();v.Reload();}else v.CoreWebView2InitializationCompleted+=(s,e)=>{if(e.IsSuccess)attach();};
-        return v;
+    static string fixture;
+    static WebView2 Open(string name){
+        var uri=new Uri("https://workspace.test/stream.html?"+name);
+        Form pane=null;
+        Call("Open",uri,Rectangle.Empty,50,false,(Action<Form>)(p=>pane=p));
+        var view=pane.Controls.OfType<WebView2>().Single();
+        Action map=()=>view.CoreWebView2.SetVirtualHostNameToFolderMapping("workspace.test",fixture,CoreWebView2HostResourceAccessKind.Allow);
+        if(view.CoreWebView2!=null)map();
+        else view.CoreWebView2InitializationCompleted+=(s,e)=>{if(e.IsSuccess)map();};
+        return view;
     }
     static async Task Picture(Form pane,bool upper){
         var v=pane.Controls.OfType<WebView2>().Single();
@@ -37,18 +37,23 @@ class StackPictureTest {
     }
     [STAThread] static int Main(string[] args){
         Application.EnableVisualStyles();
+        fixture=Path.GetFullPath(args[1]);
+        Directory.CreateDirectory(args[0]);
         type=Assembly.LoadFrom(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"PanePilot.exe")).GetType("Desk");
         type.GetField("folder",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,Path.GetFullPath(args[0]));
         desk=(Form)Activator.CreateInstance(type,Flags,null,new object[]{false},null);
         desk.Size=new Size(1100,760);desk.ShowInTaskbar=false;int result=1;
         desk.Shown+=async(s,e)=>{try{
             ((ToolStripMenuItem)type.GetField("reopen",Flags).GetValue(desk)).Checked=false;
-            var a=Open("wide",640,360,"#28c877");var b=Open("standard",400,300,"#db6540");var main=Open("main",640,360,"#4163bb");
-            foreach(var v in new[]{a,b,main}){
-                bool ready=false;for(int i=0;i<100&&!ready;i++){await Task.Delay(75);ready=v.CoreWebView2!=null&&await v.ExecuteScriptAsync("!!window.v && v.currentTime>0")== "true";}
-                if(!ready)throw new Exception("Test video did not play");
-            }
+            var a=Open("wide");var b=Open("standard");var main=Open("main");
             main.FindForm().Activate();Call("TilePages");Call("SetShare",.72);
+            foreach(var v in new[]{a,b,main}){
+                var timer=System.Diagnostics.Stopwatch.StartNew();
+                while(v.CoreWebView2==null || await v.ExecuteScriptAsync("!!window.v && v.currentTime>0.1")!="true"){
+                    if(timer.Elapsed.TotalSeconds>=40)throw new Exception("Local video did not start in "+v.FindForm().Text+" ("+v.Source+")");
+                    await Task.Delay(100);
+                }
+            }
             var upper=(Form)type.GetField("tileRight",Flags).GetValue(desk);var lower=(Form)type.GetField("tileBottom",Flags).GetValue(desk);
             foreach(bool full in new[]{false,true,false}){
                 Call("SetTheater",full);await Task.Delay(220);

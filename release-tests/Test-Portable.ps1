@@ -31,7 +31,7 @@ try {
         $geometry = Join-Path $app 'StackPictureTest.exe'
         & $compiler /nologo /target:exe /platform:x64 /optimize+ /codepage:65001 "/r:$core" "/r:$forms" "/out:$geometry" (Join-Path $PSScriptRoot 'StackPictureTest.cs')
         if ($LASTEXITCODE -ne 0) { throw 'Could not compile the pane layout test' }
-        & $geometry (Join-Path $scratch 'layout-profile')
+        & $geometry (Join-Path $scratch 'layout-profile') (Join-Path $PSScriptRoot 'fixtures')
         if ($LASTEXITCODE -ne 0) { throw "Fullscreen pane layout failed for $Version" }
     }
     if ($Version -ge [version]'1.0.0.43') {
