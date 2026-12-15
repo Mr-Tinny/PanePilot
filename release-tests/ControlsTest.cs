@@ -1,0 +1,123 @@
+using System;
+using System.Collections;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml.Linq;
+
+partial class WorkspaceCommandsTest {
+    static void Put(object o,string field,object value){o.GetType().GetField(field,Members).SetValue(o,value);}
+    static void CheckMemory(){
+        var memory=Field(desk,"volumeMemory");
+        var type=memory.GetType();
+        Action<string,int> remember=(url,value)=>type.GetMethod("Remember",Members).Invoke(memory,new object[]{new Uri(url),value});
+        Func<string,int> read=url=>(int)type.GetMethod("Get",Members).Invoke(memory,new object[]{new Uri(url),91});
+        remember("https://www.twitch.tv/Player_1?abc=1",27);
+        Check(read("https://twitch.tv/player_1?abc=2")==27&&read("https://player.twitch.tv/?channel=player_1")==27&&read("https://twitch.tv/player_2")==91,"Twitch channel");
+        remember("https://youtube.com/@One/live",54);
+        Check(read("https://www.youtube.com/@one/?new=1")==54&&read("https://youtube.com/@two")==91,"YouTube channel");
+        remember("https://stream.test/foo?id=1",42);
+        Check(read("https://stream.test/next?id=2")==42&&read("https://other.test/next?id=2")==91,"site fallback");
+        remember("https://stream.test/watch?channel=xyz&t=1",34);
+        Check(read("https://stream.test/stream?channel=xyz&t=2")==34&&read("https://stream.test/stream?channel=z")==91,"channel query");
+        Setting("Settings","Volume memory","Exact page").PerformClick();
+        Check(read("https://stream.test/next?id=2")==91&&read("https://stream.test/foo?id=1")==42,"exact pages");
+        Setting("Settings","Volume memory","Website only").PerformClick();
+        remember("https://kick.com/one",0);
+        Check(read("https://kick.com/two")==0,"site mode and zero");
+        Setting("Settings","Volume memory","Channel or").PerformClick();
+        Check(read("https://kick.com/two")==91,"channel isolation");
+        Console.WriteLine("PASS smart memory, site fallback, independent channels, exact addresses and volume zero.");
+    }
+    static async Task TestControls(){
+        CheckMemory();
+        var seen=new System.Collections.Generic.HashSet<Form>();
+        desk.MdiChildActivate+=(s,e)=>{var p=desk.ActiveMdiChild;if(p!=null&&seen.Add(p))Attach(p);};
+        var a=Open("main",new Rectangle(0,0,480,350),69,false);
+        var b=Open("wide",new Rectangle(510,0,460,350),20,false);
+        await Ready(a);await Ready(b);
+        Setting("Settings","Transitions","Instant").PerformClick();
+        Setting("Settings","Transitions","Animate").PerformClick();
+        Call("TilePages");
+        Put(Mixer(b),"FocusNumber",9);
+        Check(Call("ShortcutPane",Keys.Alt|Keys.D9)==b&&Call("ShortcutPane",Keys.Alt|Keys.D4)==null,"shortcut mapping");
+        var key=Message.Create(desk.Handle,0x104,(IntPtr)Keys.D9,(IntPtr)(1<<29));
+        Check(((IMessageFilter)desk).PreFilterMessage(ref key)&&Field(desk,"featured")==b,"Alt+9");
+        Call("ToggleFocus");
+        var expanded=Setting("Settings","Shortcuts","Enable Alt");
+        expanded.PerformClick();
+        Check(Call("ShortcutPane",Keys.Alt|Keys.D9)==null&&Call("ShortcutPane",Keys.Alt|Keys.D1)==a,"Focus shortcut setting");
+        expanded.PerformClick();
+        var listen=Keys.Control|Keys.Shift;
+        Call("RunWorkspaceKey",listen|Keys.D1);Call("ReleaseListenKey",Keys.D1);
+        Check(Field(desk,"listening")==Mixer(a),"tap to latch");
+        Call("RunWorkspaceKey",listen|Keys.D9);
+        Check(Field(desk,"listening")==Mixer(b)&&View(a).CoreWebView2.IsMuted&&!View(b).CoreWebView2.IsMuted,"preview pane 9");
+        Put(desk,"pressStart",(long)Field(desk,"pressStart")-450);
+        Call("ReleaseListenKey",Keys.D9);
+        Check(Field(desk,"listening")==Mixer(a)&&!View(a).CoreWebView2.IsMuted&&View(b).CoreWebView2.IsMuted,"hold restores Listen");
+        Call("RunWorkspaceKey",listen|Keys.D1);Call("ReleaseListenKey",Keys.D1);
+        Check(Field(desk,"listening")==null&&!View(b).CoreWebView2.IsMuted,"second tap restores mix");
+        Call("StartListenPress",Mixer(b),Keys.RButton);Call("ReleaseListenKey",Keys.RButton);
+        Check(Field(desk,"listening")==null&&!View(a).CoreWebView2.IsMuted,"right-click restores mix");
+        var hold=Setting("Settings","Shortcuts","Hold to Listen");hold.PerformClick();
+        Call("StartListenPress",Mixer(b),Keys.RButton);
+        Check(Field(desk,"listening")==null,"Hold disabled");
+        Call("RunWorkspaceKey",listen|Keys.D9);
+        Check(Field(desk,"listening")==Mixer(b)&&Field(desk,"pressedListen")==null,"tap when Hold disabled");
+        Call("RunWorkspaceKey",listen|Keys.D9);hold.PerformClick();
+        Console.WriteLine("PASS Alt+9 with gaps, tap Listen, hold and release, prior Listen and mixed audio.");
+        var cursor=Setting("Settings","Mouse","Hide idle");
+        Check(cursor.Checked,"cursor default");
+        const string hidden="getComputedStyle(v).cursor==='none'";
+        a.Activate();View(a).Focus();await Task.Delay(140);await PlayerFullscreen(a,true);
+        await WaitRemote(View(a),hidden);
+        await Mouse(View(a),"mouseMoved",135,126,"\"buttons\":0");
+        await WaitRemote(View(a),"!("+hidden+")");
+        await PlayerFullscreen(a,false);
+        Call("SetTheater",true);await WaitRemote(View(a),hidden);
+        cursor.PerformClick();await WaitRemote(View(a),"!("+hidden+")");
+        Call("SetTheater",false);
+        Console.WriteLine("PASS cursor hides in both fullscreen modes, wakes on motion and respects the setting.");
+        var setting=Setting("Settings","Dedicated TV");Check(!setting.Checked,"TV default");
+        setting.Checked=true;
+        var screen=Screen.AllScreens.LastOrDefault(s=>!s.Primary);
+        if(screen!=null){
+            var before=desk.Bounds;
+            await View(a).ExecuteScriptAsync("window.continuity=1234");
+            Call("PresentOn",screen);await Task.Delay(650);
+            var console=(Form)Field(desk,"theaterControls");
+            var rows=(IDictionary)Field(desk,"tvRows");
+            Console.WriteLine("TV: {0}, output: {1}, PC panel: {2}, rows {3}",screen.Bounds,desk.Bounds,console.Bounds,rows.Count);
+            Check(console.Visible&&console.Opacity==1&&Screen.PrimaryScreen.WorkingArea.Contains(console.Bounds),"console position");
+            Check(desk.Bounds==screen.Bounds&&rows.Count==2&&!((Control)Field(desk,"divider")).Visible,"TV output");
+            Check(View(a).Visible&&View(b).Visible&&!desk.Controls.Contains(desk.MainMenuStrip),"clean layout");
+            string profile=(string)desk.GetType().GetField("folder",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
+            using(var bmp=new Bitmap(console.Width,console.Height)){
+                console.DrawToBitmap(bmp,new Rectangle(Point.Empty,console.Size));bmp.Save(Path.Combine(profile,"TV.png"));
+            }
+            var row=rows[a];
+            ((TrackBar)Field(row,"Level")).Value=38;
+            Check(Level(a).Value==38,"TV volume");
+            ((Button)Field(row,"Mute")).PerformClick();Check(View(a).CoreWebView2.IsMuted,"TV mute");
+            ((Button)Field(row,"Mute")).PerformClick();
+            ((Button)Field(row,"Listen")).PerformClick();Check(Field(desk,"listening")==Mixer(a),"TV listen");
+            ((Button)Field(row,"Listen")).PerformClick();
+            ((Button)Field(row,"Focus")).PerformClick();Check(Field(desk,"featured")==a,"TV focus");
+            ((Button)Field(row,"Focus")).PerformClick();
+            ((Button)Field(row,"Full")).PerformClick();Check(Field(desk,"soloPane")==a,"TV fill");
+            ((Button)Field(row,"Full")).PerformClick();
+            await Task.Delay(300);
+            Check(await View(a).ExecuteScriptAsync("window.continuity===1234")=="true","TV must keep original players");
+            console.Close();await Task.Delay(450);
+            Check(!(bool)Field(desk,"theater")&&desk.Bounds==before&&desk.MainMenuStrip.Visible&&desk.Controls.Contains(desk.MainMenuStrip),"TV return");
+            Console.WriteLine("PASS extended display mode, primary controls, playback continuity, mute, volume, listen, Focus, Fill TV and close.");
+        }else Console.WriteLine("No extended display on this runner.");
+        Call("Save");
+        var doc=XElement.Load((string)Field(desk,"layout"));
+        Check((bool)doc.Attribute("extendedFocus")&&(bool)doc.Attribute("holdListen")&&(bool)doc.Attribute("dedicatedTV")&&!(bool)doc.Attribute("idleCursor")&&(string)doc.Attribute("volumeMemory")=="Smart","preferences");
+    }
+}

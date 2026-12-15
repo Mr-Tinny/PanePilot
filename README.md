@@ -1,6 +1,6 @@
 # PanePilot
 
-**[Download PanePilot Portable 1.0.0.46 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.46/PanePilot-1.0.0.46-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.47 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.47/PanePilot-1.0.0.47-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side. Each pane has its own address, volume, mute, and retry controls.
 
@@ -38,7 +38,7 @@ In fullscreen, open **View → Swap panes** from the fading menu. Drag one of th
 
 Use **Open multiple streams** on the toolbar or in **File** to paste a chat message. Uncheck unrelated links, enter optional player names, choose **Set main**, and open the lineup. A link already open in PanePilot reuses that pane. The toolbar is also available at the top in fullscreen.
 
-Hold **Alt** to see numbers and player names. Use **Alt+1**, **Alt+2**, or **Alt+3** to switch among the first three panes. You can change a name under **Edit → Rename pane**. Saved layouts and reopened sessions remember the names.
+Hold **Alt** to see numbers and player names. Use **Alt+1** through **Alt+9** to focus a numbered pane. To limit shortcuts to the first three panes, turn off **Settings → Shortcuts → Enable Alt+4 through Alt+9**. You can change a name under **Edit → Rename pane**. Saved layouts and reopened sessions remember the names.
 
 ## Update a portable copy
 
@@ -60,9 +60,17 @@ After five seconds of continuous buffering on a supported live video, PanePilot 
 
 Select the headphones beside a pane's speaker to hear just that pane at its current volume. Select them again to restore your mix. In fullscreen, move the pointer near the top and open **Listen** to choose any pane by name while your main stream stays in place. Closing the pane you are listening to also restores the mix.
 
-Press **Ctrl+Shift** and a number from **1** to **9** on the top row to listen to that pane in windowed or fullscreen mode. Press the same shortcut again to restore your mix. Hold **Alt** to see the pane numbers.
+Press **Ctrl+Shift** and a number from **1** to **9** on the top row to listen to that pane in windowed or fullscreen mode. Tap the same shortcut again to restore your mix. Hold the shortcut for at least 0.3 seconds to listen temporarily. Release the number to return to the previous mix or solo selection. You can also hold the right mouse button on the headphones or the TV console's Listen button. Turn off **Settings → Shortcuts → Hold to Listen** if you prefer tap-only controls. Hold **Alt** to see the pane numbers.
 
-Set the level with the pane slider or a supported player volume control. The two controls share the same level. PanePilot keeps that level when a player reloads or tries to change it. Opening the same web address again restores the last level you chose, even if you closed the pane before quitting. New addresses use your default volume, and saved layouts restore their own levels. Switching Focus trades the main and selected pane levels. Other panes keep their levels.
+Set the level with the pane slider or a supported player volume control. The two controls share the same level. PanePilot keeps that level when a player reloads or tries to change it. Saved layouts keep their own volume levels. Switching Focus trades the main and selected pane levels. Other panes keep their levels.
+
+Under **Settings → Volume memory**, choose how PanePilot restores levels when you open a page or enter a different address in a pane.
+
+- **Channel or website** is the default. Recognizable channel links, including Twitch and Kick channels, YouTube handles and supported channel or stream IDs, keep separate levels. Other pages use the exact address when saved, then the most recent site level. A regular YouTube watch link does not identify the channel.
+- **Website only** shares a level across the site.
+- **Exact page only** remembers each complete address separately.
+
+If nothing matches, a new pane starts at your default volume. A replacement keeps the current pane level.
 
 ## Transitions and mouse controls
 
@@ -79,6 +87,8 @@ Enable **Right-button gestures** under **Settings → Mouse controls** to contro
 3. Scan the QR code with your phone camera within five minutes. Keep the code private. One phone can connect at a time, with no installation.
 4. Use the phone to change pane volumes, mute, Listen, Focus, maximize, tile, or toggle fullscreen. Select **Cast → Disconnect phone** on the PC to end the session.
 
+The phone's **Reconnect automatically** switch starts on. After a temporary Wi-Fi interruption, the remote requests the current controls again without replaying earlier actions. Keep the tab open. If the session expires or your PC changes its network address, pair again.
+
 The remote starts off. It uses a local IPv4 connection and signed commands over unencrypted HTTP. Avoid public and guest networks. The remote displays pane numbers and custom names. It does not send the phone your browsing addresses, site titles, video, or audio. The session ends when you disconnect, close PanePilot, lose contact for 30 minutes, or reach 12 hours.
 
 ## Ad blocking
@@ -92,6 +102,12 @@ The remote starts off. It uses a local IPv4 connection and signed commands over 
 **Miracast** — Choose **Cast → Windows wireless display** or press Win+K. Choose your TV, then press Win+P for Duplicate or Extend. Duplicate shows your whole screen. For Extend, select the TV under **Cast → Fullscreen on display**. Use **Cast → Windows sound output** to select the TV if necessary. Other PC sounds can play through the TV. Disconnect with Win+K.
 
 Review any visible addresses before sharing. Protected video may appear black. Cast.html must stay beside PanePilot.exe.
+
+## Dedicated TV mode
+
+Use an extended Windows display, such as a TV connected over HDMI or a compatible wireless display. Choose **Extend** with **Win+P**. Enable **Settings → Dedicated TV mode**, then select the secondary screen under **Cast → Fullscreen on display**. PanePilot remembers the setting. You still choose the screen each time.
+
+The existing players move to the TV. A separate console on the primary screen lets you select a pane, edit its address, adjust volume, mute, Listen, Focus, or fill the TV with a single pane. Select **End TV mode**, close the console, or press **Esc** or **F11** to return. To change where audio plays, use **Cast → Windows sound output**. Chrome tab casting uses its existing sharing flow.
 
 ## Windows audio and app names
 
@@ -107,6 +123,8 @@ Under **Settings**, clear **Use hardware acceleration**, close every PanePilot w
 
 ## Watch in fullscreen
 
+In player fullscreen and F11, the pointer hides over the web player after 2.5 seconds of inactivity. Move the mouse to bring it back. Toggle this under **Settings → Mouse controls → Hide idle cursor in fullscreen**.
+
 In player fullscreen, click the speaker beside the title-bar volume slider to mute that pane. Click again to hear it at the same level. The title-bar controls sit above the picture in all three panes. In **F11** fullscreen, move the pointer near the top to reach the active pane’s speaker and slider. The controls stay visible while you drag. When **Audio follows Focus** controls the mix, the speaker shows the pane’s status.
 
-Choose **View → Fullscreen (theater mode)** or press **F11**. Move the pointer over the visible top edge of PanePilot to reveal the controls, even while typing in another app or using a second monitor. Hovering keeps keyboard focus in the app you’re using. Under **Settings → Fullscreen menu hide delay**, choose **Immediately**, **1.1 seconds (default)**, **3 seconds**, or **5 seconds**. The delay starts after you leave the controls. The menu stays visible while you drag the volume slider or use a dropdown. Hold **Alt** to see the pane numbers over the videos. Release **Alt** to hide the numbers. Choose **Focus pane** or press **Alt+1**, **Alt+2**, or **Alt+3** on the number row to feature a stream. The same shortcuts work in windowed mode. See the assignments under **View** → **Focus pane**. Each stream keeps its number when you switch Focus or reopen the layout. A new pane takes the lowest free number. Hover near the vertical split and drag to resize the columns. With three streams, the two smaller videos meet in the middle of the right column. Press **Esc** or **F11** to return to your previous window and layout.
+Choose **View → Fullscreen (theater mode)** or press **F11**. Move the pointer over the visible top edge of PanePilot to reveal the controls, even while typing in another app or using a second monitor. Hovering keeps keyboard focus in the app you’re using. Under **Settings → Fullscreen menu hide delay**, choose **Immediately**, **1.1 seconds (default)**, **3 seconds**, or **5 seconds**. The delay starts after you leave the controls. The menu stays visible while you drag the volume slider or use a dropdown. Hold **Alt** to see the pane numbers over the videos. Release **Alt** to hide the numbers. Choose **Focus pane** or press **Alt+1** through **Alt+9** on the number row to feature a stream. The same shortcuts work in windowed mode. See the assignments under **View** → **Focus pane**. Each stream keeps its number when you switch Focus or reopen the layout. A new pane takes the lowest free number. Hover near the vertical split and drag to resize the columns. With three streams, the two smaller videos meet in the middle of the right column. Press **Esc** or **F11** to return to your previous window and layout.
