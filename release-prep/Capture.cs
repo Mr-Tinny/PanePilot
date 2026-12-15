@@ -56,7 +56,10 @@ partial class WorkspaceCommandsTest {
     }
     static async Task CaptureExample(string example, string outdir) {
         if(example=="open-streams"){ await CaptureLineup(outdir); return; }
-        string[] ids=new[]{"basketball","football","music"};
+        string[] ids = example=="sports" ? new[]{"basketball","football"}
+                          : example=="esports" ? new[]{"broadcast","pov","camera"}
+                          : example=="live" ? new[]{"harbor","music"}
+                          : new[]{"basketball","football","music"};
         desk.Width=1120;desk.Height=690;
         desk.ShowInTaskbar=true;
         var hooked=new HashSet<Form>();
@@ -74,6 +77,10 @@ partial class WorkspaceCommandsTest {
         }
         panes[0].Activate();
         Call("TilePages");
+        if(example=="sports"){
+            foreach(ToolStripItem item in desk.MainMenuStrip.Items)
+                Console.WriteLine("{0} {1}",item.Text,item.Bounds);
+        }
         if(example=="fullscreen"){
             var screen=Screen.FromControl(desk).Bounds;
             Cursor.Position=new Point(screen.Left+screen.Width/2,screen.Top+screen.Height/2);
