@@ -1,8 +1,12 @@
 # PanePilot
 
+**[panepilot.app](https://panepilot.app/)** · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
+
 **[Download PanePilot Portable 1.0.0.47 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.47/PanePilot-1.0.0.47-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
-Watch multiple streams side by side. Each pane has its own address, volume, mute, and retry controls.
+Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
+
+The [browser demo](https://panepilot.app/demo/) uses three sample clips. Download the Windows x64 app to open your own links, pair a phone, or use a second display.
 
 ## Open PanePilot
 
