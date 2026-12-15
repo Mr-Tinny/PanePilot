@@ -1,6 +1,6 @@
 # PanePilot
 
-**[Download PanePilot Portable 1.0.0.43 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.43/PanePilot-1.0.0.43-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.44 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.44/PanePilot-1.0.0.44-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side. Each pane has its own address, volume, mute, and retry controls.
 
@@ -28,7 +28,9 @@ Use **Edit → Undo layout** or **Redo layout** after swapping panes, tiling, ca
 
 Once the panes are arranged, choose **View → Lock layout**. This blocks title clicks, drags, pane resizing, tiling, Focus changes, and layout undo or redo. Choose the same item to unlock. The lock works in fullscreen and PanePilot remembers it the next time it opens. Volume, playback, and **Listen** stay available. Opening a saved layout or a new lineup still applies the arrangement you chose.
 
-Drag one pane's title onto the other stream and release when **Drop to swap** appears. The lower pane in a stacked pair has its title at the bottom. Swapping the two side streams keeps the main game and each side stream's audio settings in place. A swap with the main tile or focused pane uses the existing main and side volume levels.
+Drag one pane's title onto the other stream and release when **Drop to swap** appears. All three panes keep their titles and address controls above the video. Swapping the two side streams keeps the main game and each side stream's audio settings in place. A swap with the main tile or focused pane uses the existing main and side volume levels.
+
+In True Fullscreen, a one-pixel divider separates adjacent streams. Hover between columns to drag the wider resize handle.
 
 In fullscreen, open **View → Swap panes** from the fading menu. Drag one of the temporary pane labels onto another stream. Press **Esc** to cancel.
 
@@ -72,6 +74,6 @@ Under **Settings**, clear **Use hardware acceleration**, close every PanePilot w
 
 ## Watch in fullscreen
 
-In player fullscreen, click the speaker beside the title-bar volume slider to mute that pane. Click again to hear it at the same level. The lower stream in a three-stream layout has these controls below its picture. In **F11** fullscreen, move the pointer near the top to reach the active pane’s speaker and slider. The controls stay visible while you drag. When **Audio follows Focus** controls the mix, the speaker shows the pane’s status.
+In player fullscreen, click the speaker beside the title-bar volume slider to mute that pane. Click again to hear it at the same level. The title-bar controls sit above the picture in all three panes. In **F11** fullscreen, move the pointer near the top to reach the active pane’s speaker and slider. The controls stay visible while you drag. When **Audio follows Focus** controls the mix, the speaker shows the pane’s status.
 
 Choose **View → Fullscreen (theater mode)** or press **F11**. Move the pointer over the visible top edge of PanePilot to reveal the controls, even while typing in another app or using a second monitor. Hovering keeps keyboard focus in the app you’re using. Under **Settings → Fullscreen menu hide delay**, choose **Immediately**, **1.1 seconds (default)**, **3 seconds**, or **5 seconds**. The delay starts after you leave the controls. The menu stays visible while you drag the volume slider or use a dropdown. Hold **Alt** to see the pane numbers over the videos. Release **Alt** to hide the numbers. Choose **Focus pane** or press **Alt+1**, **Alt+2**, or **Alt+3** on the number row to feature a stream. The same shortcuts work in windowed mode. See the assignments under **View** → **Focus pane**. Each stream keeps its number when you switch Focus or reopen the layout. A new pane takes the lowest free number. Hover near the vertical split and drag to resize the columns. With three streams, the two smaller videos meet in the middle of the right column. Press **Esc** or **F11** to return to your previous window and layout.
