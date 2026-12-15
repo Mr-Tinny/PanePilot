@@ -1,6 +1,6 @@
 # PanePilot
 
-**[Download PanePilot Portable 1.0.0.45 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.45/PanePilot-1.0.0.45-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.46 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.46/PanePilot-1.0.0.46-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side. Each pane has its own address, volume, mute, and retry controls.
 
@@ -70,17 +70,32 @@ Under **Settings → Transitions**, choose instant, 150 ms, 300 ms (default), or
 
 **Settings → Mouse controls** lets the wheel change volume in 5% steps over a pane title or speaker. This starts off. **Double-click video** keeps the website’s default action until you choose Focus, Maximize, or Listen. Double-click again to return. Press Esc to restore a maximized pane. Sites with custom video controls may handle the clicks themselves. Lock layout keeps Listen available.
 
+Enable **Right-button gestures** under **Settings → Mouse controls** to control a pane over its video. Hold the right button and drag toward another pane to focus it, swipe up to maximize, swipe down to restore, or scroll to adjust volume in 5% steps. A normal right-click opens the page menu. Layout lock prevents movement and leaves volume control available.
+
+## Control PanePilot from a phone
+
+1. Connect your phone and PC to the same trusted home network. The PC can use Wi-Fi or Ethernet.
+2. Open **Cast → Phone remote** on the PC, select your connection, and choose **Start pairing**. If Windows prompts, allow access on private networks only.
+3. Scan the QR code with your phone camera within five minutes. Keep the code private. One phone can connect at a time, with no installation.
+4. Use the phone to change pane volumes, mute, Listen, Focus, maximize, tile, or toggle fullscreen. Select **Cast → Disconnect phone** on the PC to end the session.
+
+The remote starts off. It uses a local IPv4 connection and signed commands over unencrypted HTTP. Avoid public and guest networks. The remote displays pane numbers and custom names. It does not send the phone your browsing addresses, site titles, video, or audio. The session ends when you disconnect, close PanePilot, lose contact for 30 minutes, or reach 12 hours.
+
 ## Ad blocking
 
 **Settings → Ad blocking** shows a count of blocked requests for the active page. To troubleshoot a stream, choose **Allow ads on** for that host, then **Reload this pane**. Remove saved exceptions under **Sites with ads allowed**. The included AdAway hosts list, network filters, and rules for hiding common ad slots run locally. Some ads, including those baked into a broadcast, will still play. Popup and notification protections remain active independently.
 
 ## Cast your layout
 
-**Chromecast or Google TV** — Choose **Cast → Chromecast via Chrome**. In the local Chrome tab, select **Share a window**, choose PanePilot and enable window audio. Verify the preview, then use Chrome's **Cast, save, and share → Cast → Sources → Cast tab** and select your TV. Click **Show layout with sound**. Keep the tab open. Press Esc in that tab to show the controls again. Stop sharing and stop casting in Chrome when finished. Use current Chrome on Windows with a receiver on the same Wi-Fi network. If Chrome doesn't offer window audio, the preview stops. Leave Discord window-share audio enabled for app audio capture.
+**Chromecast or Google TV** — Choose **Cast → Chromecast via Chrome**. PanePilot uses your existing Chrome window when possible. In the local Chrome tab, select **Share a window**, choose PanePilot and enable window audio. Verify the preview, then use Chrome's **Cast, save, and share → Cast → Sources → Cast tab** and select your TV. Click **Show layout with sound**. Keep the tab open. Press Esc in that tab to show the controls again. Stop sharing and stop casting in Chrome when finished. Use current Chrome on Windows with a receiver on the same Wi-Fi network. If Chrome doesn't offer window audio, the preview stops. Leave Discord window-share audio enabled for app audio capture.
 
 **Miracast** — Choose **Cast → Windows wireless display** or press Win+K. Choose your TV, then press Win+P for Duplicate or Extend. Duplicate shows your whole screen. For Extend, select the TV under **Cast → Fullscreen on display**. Use **Cast → Windows sound output** to select the TV if necessary. Other PC sounds can play through the TV. Disconnect with Win+K.
 
 Review any visible addresses before sharing. Protected video may appear black. Cast.html must stay beside PanePilot.exe.
+
+## Windows audio and app names
+
+PanePilot requests its own name and logo for its active audio sessions when Windows permits access. Some Windows mixers still show the name of the process playing audio. Task Manager can list Microsoft Edge WebView2 processes under the main PanePilot window.
 
 ## Share window audio in Discord
 

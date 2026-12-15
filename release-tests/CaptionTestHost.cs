@@ -37,6 +37,7 @@ partial class WorkspaceCommandsTest {
             try {
                 if(args.Length==5 && args[3]=="--test-audio") await CheckAudioSetting(args[4]);
                 else if(args.Length==4 && args[3]=="--playback") await TestPlayback();
+                else if(args.Length==4 && args[3]=="--remote") await TestRemote();
                 else await TestCaptionPaint();
                 // The real-pointer test runs on an isolated hosted desktop.
                 if(args.Length>3 && args[3]=="--test-background-hover")await TestBackgroundHover();

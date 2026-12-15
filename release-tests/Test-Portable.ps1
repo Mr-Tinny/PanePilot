@@ -19,7 +19,7 @@ try {
     $core = Join-Path $app 'Microsoft.Web.WebView2.Core.dll'
     $forms = Join-Path $app 'Microsoft.Web.WebView2.WinForms.dll'
     & $compiler /nologo /target:exe /platform:x64 /optimize+ /codepage:65001 "/r:$core" "/r:$forms" "/out:$testExe" `
-        (Join-Path $PSScriptRoot 'CaptionTestHost.cs') (Join-Path $PSScriptRoot 'CaptionPaintTest.cs') (Join-Path $PSScriptRoot 'BackgroundHoverTest.cs') (Join-Path $PSScriptRoot 'AudioTest.cs') (Join-Path $PSScriptRoot 'PlaybackTest.cs')
+        (Join-Path $PSScriptRoot 'CaptionTestHost.cs') (Join-Path $PSScriptRoot 'CaptionPaintTest.cs') (Join-Path $PSScriptRoot 'BackgroundHoverTest.cs') (Join-Path $PSScriptRoot 'AudioTest.cs') (Join-Path $PSScriptRoot 'PlaybackTest.cs') (Join-Path $PSScriptRoot 'RemoteTest.cs')
     if ($LASTEXITCODE -ne 0) { throw 'Could not compile the Windows visual test' }
 
     $screenshot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($FailureScreenshot)
@@ -30,6 +30,10 @@ try {
     if ($Version -ge [version]'1.0.0.45') {
         & $testExe (Join-Path $scratch 'playback-profile') (Join-Path $PSScriptRoot 'fixtures') $screenshot --playback
         if ($LASTEXITCODE -ne 0) { throw "Playback settings test failed for $Version" }
+    }
+    if ($Version -ge [version]'1.0.0.46') {
+        & $testExe (Join-Path $scratch 'remote-profile') (Join-Path $PSScriptRoot 'fixtures') $screenshot --remote
+        if ($LASTEXITCODE -ne 0) { throw "Phone remote and gesture tests failed for $Version" }
     }
     if ($Version -ge [version]'1.0.0.44') {
         $geometry = Join-Path $app 'StackPictureTest.exe'
