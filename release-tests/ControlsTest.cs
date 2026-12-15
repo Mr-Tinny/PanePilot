@@ -88,7 +88,9 @@ partial class WorkspaceCommandsTest {
         if(screen!=null){
             var before=desk.Bounds;
             await View(a).ExecuteScriptAsync("window.continuity=1234");
-            Call("PresentOn",screen);await Task.Delay(650);
+            if(desk.GetType().Assembly.GetName().Version>=new Version(1,0,0,51))Call("StartDisplay",screen,true);
+            else Call("PresentOn",screen);
+            await Task.Delay(650);
             var console=(Form)Field(desk,"theaterControls");
             var rows=(IDictionary)Field(desk,"tvRows");
             Console.WriteLine("TV: {0}, output: {1}, PC panel: {2}, rows {3}",screen.Bounds,desk.Bounds,console.Bounds,rows.Count);

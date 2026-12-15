@@ -129,8 +129,18 @@ partial class WorkspaceCommandsTest {
         Check(!(bool)Call("FilterAds",Mixer(main)),"global disable");
         Call("ReadPreferences",doc);
         Check(!(bool)Call("FilterAds",Mixer(main))&&(int)Field(desk,"fadeMs")==150,"restore controls");
-        Check(Setting("Cast","Chromecast").Enabled&&Setting("Cast","Windows wireless").Enabled,"Cast menu");
-        Check(File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Cast.html")),"Chrome companion absent");
+        if(desk.GetType().Assembly.GetName().Version>=new Version(1,0,0,51)){
+            Check(Setting("Cast","Roku or wireless TV").Enabled&&Setting("Cast","Casting settings","Test Chromecast capture").Enabled,"Built-in Cast menu");
+            Check(desk.GetType().Assembly.GetType("NativeSender")!=null&&desk.GetType().Assembly.GetType("CastCapture")!=null,"Native sender missing");
+            Check(!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Cast.html"))&&File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"CASTING.txt")),"Native Cast packaging");
+            var tv=Setting("Cast","Casting settings","Dedicated TV");
+            Check(!tv.Checked&&!Setting("Cast","Casting settings","Automatically show").Checked,"Dedicated mode and auto presentation must be opt-in");
+            tv.PerformClick();Check(Setting("Settings","Dedicated TV").Checked,"TV opt-in");
+            tv.PerformClick();Check(!Setting("Settings","Dedicated TV").Checked,"TV opt-out");
+        }else{
+            Check(Setting("Cast","Chromecast").Enabled&&Setting("Cast","Windows wireless").Enabled,"Cast menu");
+            Check(File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Cast.html")),"Chrome companion absent");
+        }
         Console.WriteLine("PASS ad requests, cosmetic filtering, site exception, settings persistence and Cast packaging.");
     }
 }
