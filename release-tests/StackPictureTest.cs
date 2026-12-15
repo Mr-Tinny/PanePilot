@@ -42,7 +42,9 @@ class StackPictureTest {
         type=Assembly.LoadFrom(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"PanePilot.exe")).GetType("Desk");
         type.GetField("folder",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,Path.GetFullPath(args[0]));
         desk=(Form)Activator.CreateInstance(type,Flags,null,new object[]{false},null);
-        desk.Size=new Size(1100,760);desk.ShowInTaskbar=false;int result=1;
+        desk.StartPosition=FormStartPosition.Manual;
+        var working=Screen.PrimaryScreen.WorkingArea;
+        desk.Bounds=new Rectangle(working.X,working.Y,Math.Min(1100,working.Width),Math.Min(760,working.Height));desk.ShowInTaskbar=false;int result=1;
         desk.Shown+=async(s,e)=>{try{
             ((ToolStripMenuItem)type.GetField("reopen",Flags).GetValue(desk)).Checked=false;
             var a=Open("wide");var b=Open("standard");var main=Open("main");
@@ -50,7 +52,11 @@ class StackPictureTest {
             foreach(var v in new[]{a,b,main}){
                 var timer=System.Diagnostics.Stopwatch.StartNew();
                 while(v.CoreWebView2==null || await v.ExecuteScriptAsync("!!window.v && v.currentTime>0.1")!="true"){
-                    if(timer.Elapsed.TotalSeconds>=40)throw new Exception("Local video did not start in "+v.FindForm().Text+" ("+v.Source+")");
+                    if(timer.Elapsed.TotalSeconds>=40){
+                        string state=v.CoreWebView2==null?"browser unavailable":await v.ExecuteScriptAsync(
+                            "window.v ? [v.readyState,v.currentTime,v.paused,v.error&&v.error.message,document.visibilityState] : document.title");
+                        throw new Exception("Local video did not start in "+v.FindForm().Text+" ("+v.Source+") "+state);
+                    }
                     await Task.Delay(100);
                 }
             }

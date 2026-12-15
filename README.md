@@ -1,6 +1,6 @@
 # PanePilot
 
-**[Download PanePilot Portable 1.0.0.44 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.44/PanePilot-1.0.0.44-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.45 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.45/PanePilot-1.0.0.45-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side. Each pane has its own address, volume, mute, and retry controls.
 
@@ -63,6 +63,24 @@ Select the headphones beside a pane's speaker to hear just that pane at its curr
 Press **Ctrl+Shift** and a number from **1** to **9** on the top row to listen to that pane in windowed or fullscreen mode. Press the same shortcut again to restore your mix. Hold **Alt** to see the pane numbers.
 
 Set the level with the pane slider or a supported player volume control. The two controls share the same level. PanePilot keeps that level when a player reloads or tries to change it. Opening the same web address again restores the last level you chose, even if you closed the pane before quitting. New addresses use your default volume, and saved layouts restore their own levels. Switching Focus trades the main and selected pane levels. Other panes keep their levels.
+
+## Transitions and mouse controls
+
+Under **Settings → Transitions**, choose instant, 150 ms, 300 ms (default), or 500 ms for Focus and Listen. Crossfades work with supported media players. Slider changes and manual mute still take effect immediately. Turn **Animate Focus and swaps** off for instant layout changes.
+
+**Settings → Mouse controls** lets the wheel change volume in 5% steps over a pane title or speaker. This starts off. **Double-click video** keeps the website’s default action until you choose Focus, Maximize, or Listen. Double-click again to return. Press Esc to restore a maximized pane. Sites with custom video controls may handle the clicks themselves. Lock layout keeps Listen available.
+
+## Ad blocking
+
+**Settings → Ad blocking** shows a count of blocked requests for the active page. To troubleshoot a stream, choose **Allow ads on** for that host, then **Reload this pane**. Remove saved exceptions under **Sites with ads allowed**. The included AdAway hosts list, network filters, and rules for hiding common ad slots run locally. Some ads, including those baked into a broadcast, will still play. Popup and notification protections remain active independently.
+
+## Cast your layout
+
+**Chromecast or Google TV** — Choose **Cast → Chromecast via Chrome**. In the local Chrome tab, select **Share a window**, choose PanePilot and enable window audio. Verify the preview, then use Chrome's **Cast, save, and share → Cast → Sources → Cast tab** and select your TV. Click **Show layout with sound**. Keep the tab open. Press Esc in that tab to show the controls again. Stop sharing and stop casting in Chrome when finished. Use current Chrome on Windows with a receiver on the same Wi-Fi network. If Chrome doesn't offer window audio, the preview stops. Leave Discord window-share audio enabled for app audio capture.
+
+**Miracast** — Choose **Cast → Windows wireless display** or press Win+K. Choose your TV, then press Win+P for Duplicate or Extend. Duplicate shows your whole screen. For Extend, select the TV under **Cast → Fullscreen on display**. Use **Cast → Windows sound output** to select the TV if necessary. Other PC sounds can play through the TV. Disconnect with Win+K.
+
+Review any visible addresses before sharing. Protected video may appear black. Cast.html must stay beside PanePilot.exe.
 
 ## Share window audio in Discord
 
