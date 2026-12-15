@@ -117,6 +117,24 @@ partial class WorkspaceCommandsTest {
             await phone.ExecuteScriptAsync("send('focus',Array.from(cards.keys())[0])");await Task.Delay(250);
             Check(Field(desk,"featured")==null,"phone bypassed lock");
             Level(a).Value=33;await WaitRemote(phone,"level.value==='33'");
+            if(host.Assembly.GetName().Version>=new Version("1.0.0.47")){
+                await WaitRemote(phone,"!busy&&!queue.length");
+                // Drop a response after the desktop applied a toggle. Reconnect must request state, never repeat it.
+                await phone.ExecuteScriptAsync("window.realFetch=window.fetch;window.drops=0;window.fetch=async(...args)=>{const r=await realFetch(...args);if(args[1].headers['X-Pane-Command'].includes('.mute.')){drops++;throw Error('dropped reply')}return r};one.querySelector('[data-action=mute]').click()");
+                await WaitRemote(phone,"document.getElementById('status').textContent==='Reconnecting'");
+                await WaitRemote(phone,"live&&drops===1&&one.querySelector('[data-action=mute]').getAttribute('aria-pressed')==='true'");
+                Check(View(a).CoreWebView2.IsMuted,"Lost response replayed the mute toggle");
+                await phone.ExecuteScriptAsync("window.fetch=realFetch;one.querySelector('[data-action=mute]').click()");
+                await WaitRemote(phone,"!busy&&!queue.length");
+                await phone.ExecuteScriptAsync("document.getElementById('relink').click();window.fetch=async()=>{throw Error('offline')};send('state')");
+                await WaitRemote(phone,"document.getElementById('status').textContent==='Offline'");
+                await phone.ExecuteScriptAsync("window.fetch=realFetch;window.dispatchEvent(new Event('online'))");
+                await Task.Delay(1400);
+                Check(await phone.ExecuteScriptAsync("!live")=="true","automatic reconnect disabled");
+                await phone.ExecuteScriptAsync("document.getElementById('relink').click()");
+                await WaitRemote(phone,"live");
+                Console.WriteLine("PASS lost reply, automatic phone reconnection, no duplicated command, manual reconnect setting.");
+            }
             await phone.ExecuteScriptAsync("device='00000000000000000000000000000001'; send('state')");
             await WaitRemote(phone,"document.getElementById('status').textContent==='Unpaired'");
             Console.WriteLine("PASS isolated phone QR, unsigned request rejection, mobile page, app sync, volume, mute, Listen, Focus, maximize, fullscreen, layout lock and second-client rejection.");
