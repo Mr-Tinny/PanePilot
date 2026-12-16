@@ -62,6 +62,33 @@ partial class WorkspaceCommandsTest {
         desk.MdiChildActivate+=(s,e)=>{var p=desk.ActiveMdiChild;if(p!=null&&hooked.Add(p))Attach(p);};
         var a=Open("left",new Rectangle(2,10,400,310),7,false);var b=Open("right",new Rectangle(420,10,400,310),38,false);
         await Ready(a);await Ready(b);Call("TilePages");
+        if(desk.GetType().Assembly.GetName().Version>=new Version(1,0,0,53)){
+            Check((bool)Field(desk,"modern") && desk.MainMenuStrip.Dock==DockStyle.Top,"modern startup");
+            var handles=new[]{a.Handle,b.Handle,View(a).Handle,View(b).Handle};
+            foreach(var p in new[]{a,b}){
+                p.Activate();await Task.Delay(100);
+                var bar=(Control)Field(Mixer(p),"Bar");
+                var url=bar.Controls.OfType<TextBox>().Single();
+                Check(!HasSystemTitle(p)&&bar.Dock==DockStyle.Top&&bar.Visible&&url.Visible&&!url.ReadOnly&&url.Text.Contains("workspace.test"),"visible modern address");
+                Check(bar.Controls.OfType<Button>().Any(x=>x.Visible&&x.Enabled&&x.AccessibleName=="Close pane"&&x.Left>=url.Right),"modern close");
+                Check((bool)Field(p,"current"),"active pane outline");
+                Check((TrackBar)Field(Field(desk,"deck"),"source")==Level(p),"toolbar volume binding");
+            }
+            Call("ShowPaneMenu",b,Mixer(b),desk.PointToScreen(new Point(70,90)),null);
+            await Task.Delay(120);
+            var options=(ContextMenuStrip)Field(desk,"openPaneMenu");
+            Check(options!=null&&options.Visible&&options.Items.Cast<ToolStripItem>().Any(i=>i.Text=="Page options"),"modern menu");
+            options.Close();await Task.Delay(120);
+            Call("SetTheater",true);await Task.Delay(150);
+            Check((bool)Field(desk,"theater")&&!desk.Controls.Contains(desk.MainMenuStrip),"modern fullscreen");
+            Call("SetTheater",false);await Task.Delay(150);
+            foreach(bool modern in new[]{false,true,false}){
+                Call("SetInterface",modern);await Task.Delay(150);
+                Check((bool)Field(desk,"modern")==modern && HasSystemTitle(a)!=modern,"interface switch");
+                Check(handles.SequenceEqual(new[]{a.Handle,b.Handle,View(a).Handle,View(b).Handle}),"player replaced on switch");
+            }
+            Console.WriteLine("PASS Modern addresses, close, selection, volume, menu, F11 and Classic switching on live players.");
+        }
         var original=new[]{a.Handle,b.Handle,View(a).Handle,View(b).Handle};
         await View(a).ExecuteScriptAsync("window.originalPlayer=v");await View(b).ExecuteScriptAsync("window.originalPlayer=v");
         a.Activate();await PlayerFullscreen(a,true);

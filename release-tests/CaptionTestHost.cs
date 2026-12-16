@@ -35,6 +35,9 @@ partial class WorkspaceCommandsTest {
         int result = 1;
         desk.Shown += async (s, e) => {
             try {
+                // The classic suites exercise the original menu and caption contracts.
+                if(assembly.GetName().Version>=new Version(1,0,0,53)&&args.Length>=4&&args[3]!="--test-background-hover")
+                    Call("SetInterface",false);
                 if(args.Length==5 && args[3]=="--test-audio") await CheckAudioSetting(args[4]);
                 else if(args.Length==4 && args[3]=="--playback") await TestPlayback();
                 else if(args.Length==4 && args[3]=="--remote") await TestRemote();
