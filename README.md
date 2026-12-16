@@ -2,7 +2,7 @@
 
 **[panepilot.app](https://panepilot.app/)** · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
 
-**[Download PanePilot Portable 1.0.0.47 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.47/PanePilot-1.0.0.47-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.51 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.51/PanePilot-1.0.0.51-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
 
@@ -12,9 +12,15 @@ The [browser demo](https://panepilot.app/demo/) uses three sample clips. Downloa
 
 1. Extract the entire portable ZIP to a folder you plan to keep.
 2. Open the extracted `PanePilot` folder and run `PanePilot.exe`. Keep the other files alongside it.
-3. Paste a stream URL and select **Open page**. Repeat for another stream, then select **Tile** to arrange them.
+3. Paste a stream link and press **Enter**. The first stream fills the workspace. Add another link to split the view, or drop several links on the empty workspace to review them together.
 
 The `PanePilotSetup.exe` and `PanePilot.exe` files listed in the repository root belong to the older installer-based version. Use the portable ZIP linked above.
+
+## Automatic tiling
+
+On a wide screen, two streams sit side by side and the third joins a stack on the right. Two streams stack vertically on a tall screen. Larger groups fill a grid. Resizing the window or closing a stream refits the visible panes.
+
+Drag the divider to adjust a split. Choose **Focus** to enlarge one stream and **Exit focus** to return. For manual placement, resize a pane or choose **View → Cascade panes**. Select **Tile** or add a stream to resume automatic tiling. Saved layouts preserve the pane order and split.
 
 ## Themes and address bars
 
@@ -30,7 +36,7 @@ Use **Edit → Undo layout** or **Redo layout** after swapping panes, tiling, ca
 
 ## Swap two streams
 
-Once the panes are arranged, choose **View → Lock layout**. This blocks title clicks, drags, pane resizing, tiling, Focus changes, and layout undo or redo. Choose the same item to unlock. The lock works in fullscreen and PanePilot remembers it the next time it opens. Volume, playback, and **Listen** stay available. Opening a saved layout or a new lineup still applies the arrangement you chose.
+Once the panes are arranged, choose **View → Lock layout**. This blocks title clicks, drags, pane resizing, tiling, Focus changes, and layout undo or redo. Choose the same item to unlock. The lock works in fullscreen and PanePilot remembers it the next time it opens. Volume, playback, and **Listen** stay available. Adding or closing a stream still refits the automatic grid. Opening a saved layout restores its arrangement.
 
 Drag one pane's title onto the other stream and release when **Drop to swap** appears. All three panes keep their titles and address controls above the video. Swapping the two side streams keeps the main game and each side stream's audio settings in place. A swap with the main tile or focused pane uses the existing main and side volume levels.
 
@@ -40,7 +46,7 @@ In fullscreen, open **View → Swap panes** from the fading menu. Drag one of th
 
 ## Open a lineup
 
-Use **Open multiple streams** on the toolbar or in **File** to paste a chat message. Uncheck unrelated links, enter optional player names, choose **Set main**, and open the lineup. A link already open in PanePilot reuses that pane. The toolbar is also available at the top in fullscreen.
+Use **Open multiple streams** on the toolbar or in **File** to paste a chat message. Uncheck unrelated links, enter optional player names, use **Move first** to pick the first new stream, and open the lineup. A link already open in PanePilot reuses that pane. The toolbar is also available at the top in fullscreen.
 
 Hold **Alt** to see numbers and player names. Use **Alt+1** through **Alt+9** to focus a numbered pane. To limit shortcuts to the first three panes, turn off **Settings → Shortcuts → Enable Alt+4 through Alt+9**. You can change a name under **Edit → Rename pane**. Saved layouts and reopened sessions remember the names.
 
@@ -53,6 +59,8 @@ Hold **Alt** to see numbers and player names. Use **Alt+1** through **Alt+9** to
    - **Earlier portable versions:** Right-click your usual PanePilot desktop shortcut, choose **Open file location**, and close PanePilot.
 4. Open the ZIP and its inner `PanePilot` folder. Copy the files inside it into the app folder you opened and select **Replace the files in the destination**. Copying the entire folder creates a nested copy and leaves the shortcut on the old version.
 5. Launch your usual shortcut. The title bar shows the running version.
+
+If you tried the Cast preview, the public build uses your regular PanePilot settings and sign-ins. The preview profile stays separate. The portable app requires Microsoft Edge WebView2. Keep all nine files from the ZIP together, including **CASTING.txt**.
 
 ## Recover a buffering stream
 
@@ -101,17 +109,29 @@ The remote starts off. It uses a local IPv4 connection and signed commands over 
 
 ## Cast your layout
 
-**Chromecast or Google TV** — Choose **Cast → Chromecast via Chrome**. PanePilot uses your existing Chrome window when possible. In the local Chrome tab, select **Share a window**, choose PanePilot and enable window audio. Verify the preview, then use Chrome's **Cast, save, and share → Cast → Sources → Cast tab** and select your TV. Click **Show layout with sound**. Keep the tab open. Press Esc in that tab to show the controls again. Stop sharing and stop casting in Chrome when finished. Use current Chrome on Windows with a receiver on the same Wi-Fi network. If Chrome doesn't offer window audio, the preview stops. Leave Discord window-share audio enabled for app audio capture.
+### Roku, wireless TVs and extended displays
 
-**Miracast** — Choose **Cast → Windows wireless display** or press Win+K. Choose your TV, then press Win+P for Duplicate or Extend. Duplicate shows your whole screen. For Extend, select the TV under **Cast → Fullscreen on display**. Use **Cast → Windows sound output** to select the TV if necessary. Other PC sounds can play through the TV. Disconnect with Win+K.
+1. For a compatible Miracast receiver, choose **Cast → Roku or wireless TV** or press **Win+K**. Accept the connection on the TV. For HDMI, connect the screen directly.
+2. Press **Win+P** and choose **Extend**. Duplicate can show your entire desktop and notifications.
+3. Select the connected screen by name in **Cast** or use **Cast → Fullscreen on display**. Regular fullscreen is the default. Move the pointer to the top of that screen for controls.
+4. Choose **Cast → Windows sound output** if the sound stays on the PC. Windows may send other PC audio to the TV as well.
+5. Press **Esc** or **F11** to bring PanePilot back. Use **Win+K** to disconnect a wireless display in Windows.
 
-Review any visible addresses before sharing. Protected video may appear black. Cast.html must stay beside PanePilot.exe.
+Under **Cast → Casting settings**, **Automatically show on a new wireless display** optionally watches for a single new extended wireless screen for 90 seconds after you open the Windows picker. It starts off. PanePilot does not reconnect on launch.
 
-## Dedicated TV mode
+### Dedicated TV mode
 
-Use an extended Windows display, such as a TV connected over HDMI or a compatible wireless display. Choose **Extend** with **Win+P**. Enable **Settings → Dedicated TV mode**, then select the secondary screen under **Cast → Fullscreen on display**. PanePilot remembers the setting. You still choose the screen each time.
+For separate PC controls, enable **Cast → Casting settings → Dedicated TV mode** before choosing an extended display. The same setting is available under **Settings**. It starts off and remembers your choice.
 
-The existing players move to the TV. A separate console on the primary screen lets you select a pane, edit its address, adjust volume, mute, Listen, Focus, or fill the TV with a single pane. Select **End TV mode**, close the console, or press **Esc** or **F11** to return. To change where audio plays, use **Cast → Windows sound output**. Chrome tab casting uses its existing sharing flow.
+The existing players move to the TV. The PC console lets you edit an address, adjust volume, mute, Listen, Focus or fill the TV with one pane. Select **End TV mode**, close the console or press **Esc** or **F11** to return.
+
+### Chromecast and Google TV with Google Cast (experimental)
+
+Open a stream, choose **Cast**, wait for a nearby video receiver and select it by name. Confirm its identity and address before sharing. PanePilot sends its own window directly without Chrome. Allow time for buffering. Select **Cast → Stop casting** or press **Esc** to stop.
+
+Use a trusted private network. The receiver fetches video over unencrypted local HTTP. Anything visible in the shared window may appear on the TV. Protected video may appear black. Performance depends on the PC, network and receiver. The sender targets up to 720p at 30 fps.
+
+Window capture needs Windows 10 version 1903 or newer. Windows 11 is recommended for app audio. Under **Cast → Casting settings**, turn off **Send PanePilot audio to Chromecast** for silent casting, or choose **Test Chromecast capture on this PC** to check capture locally. See **CASTING.txt** in the ZIP for troubleshooting and privacy details.
 
 ## Windows audio and app names
 

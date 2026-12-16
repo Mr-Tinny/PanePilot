@@ -47,7 +47,17 @@ class StackPictureTest {
         desk.Bounds=new Rectangle(working.X,working.Y,Math.Min(1100,working.Width),Math.Min(760,working.Height));desk.ShowInTaskbar=false;int result=1;
         desk.Shown+=async(s,e)=>{try{
             ((ToolStripMenuItem)type.GetField("reopen",Flags).GetValue(desk)).Checked=false;
-            var a=Open("wide");var b=Open("standard");var main=Open("main");
+            bool fitted=type.Assembly.GetName().Version>=new Version(1,0,0,51);
+            var client=desk.Controls.OfType<MdiClient>().Single();
+            var a=Open("wide");
+            if(fitted&&a.FindForm().Bounds!=client.ClientRectangle)throw new Exception("The first stream did not fill the workspace");
+            var b=Open("standard");
+            if(fitted&&(a.FindForm().Left!=0||b.FindForm().Right!=client.ClientSize.Width||a.FindForm().Right>b.FindForm().Left))
+                throw new Exception("Two streams did not tile automatically");
+            var main=Open("main");
+            if(fitted&&(main.FindForm().Left!=b.FindForm().Left||b.FindForm().Bottom!=main.FindForm().Top))
+                throw new Exception("The third stream did not join the stack");
+            if(fitted)Console.WriteLine("PASS automatic layout on one, two and three live Windows panes.");
             main.FindForm().Activate();Call("TilePages");Call("SetShare",.72);
             foreach(var v in new[]{a,b,main}){
                 var timer=System.Diagnostics.Stopwatch.StartNew();
@@ -93,6 +103,7 @@ class StackPictureTest {
             }
             upper.Close();await Task.Delay(150);Call("ArrangeFocus");
             var single=desk.MdiChildren.Single();
+            if(fitted&&single.Bounds!=client.ClientRectangle)throw new Exception("Remaining stream did not refill the workspace");
             if(single.Padding!=Padding.Empty)throw new Exception("A single pane retained a fullscreen border");
             Console.WriteLine("PASS two side-by-side pictures retain a one-pixel separator after resizing; a single picture has no inset.");
             result=0;
