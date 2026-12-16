@@ -90,6 +90,11 @@ partial class WorkspaceCommandsTest {
             Check(overlay == null || !overlay.Visible || overlay.Opacity < 0.03,"Fullscreen toolbar should be hidden");
         }
         await Task.Delay(300);
+        if(example=="context"){
+            var p=panes[0];
+            Call("ShowPaneMenu",p,Mixer(p),View(p).PointToScreen(new Point(32,24)),null);
+            await Task.Delay(250);
+        }
         RectangleEdges r;Check(GetWindowRect(desk.Handle,out r),"window bounds");
         Directory.CreateDirectory(outdir);
         using(var image=new Bitmap(r.Right-r.Left,r.Bottom-r.Top,PixelFormat.Format32bppRgb)){
@@ -107,6 +112,18 @@ partial class WorkspaceCommandsTest {
                         }
                     }
                 }
+            }
+            if(example=="context"){
+                var popup=(ContextMenuStrip)Field(desk,"openPaneMenu");
+                Check(popup!=null && popup.Visible,"Missing pane menu");
+                using(var snap=new Bitmap(popup.Width,popup.Height)){
+                    using(var g=Graphics.FromImage(snap)){
+                        var h=g.GetHdc();
+                        try{Check(PrintWindow(popup.Handle,h,2),"Menu capture failed");}finally{g.ReleaseHdc(h);}
+                    }
+                    using(var g=Graphics.FromImage(image))g.DrawImageUnscaled(snap,popup.Left-r.Left,popup.Top-r.Top);
+                }
+                popup.Close();
             }
             image.Save(Path.Combine(outdir,example+".png"),ImageFormat.Png);
         }
