@@ -1,7 +1,7 @@
 name: Capture PanePilot website screenshots on Windows
 on:
   push:
-    branches: ['preview/website-47']
+    branches: ['preview/website-51']
 permissions:
   contents: read
 jobs:
@@ -13,20 +13,20 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 3be525f36ed3ff6d9c4ea2a5deb95c1f650ba3c5
+          ref: 792fe1951cf235b646fe84e3c7d48c7d8f4f2044
           path: release-candidate
           persist-credentials: false
       - name: Capture actual Windows app
         shell: pwsh
         run: |
-          if ((Get-FileHash 'release-candidate/PanePilot-1.0.0.47-Portable.zip' -Algorithm SHA256).Hash -ne '68dd193d09409d2b1d4b99756ab9e1ee3d7a8f7118f0a6f833e00b4bf5f41ec0') { throw 'Release ZIP hash mismatch' }
-          Expand-Archive 'release-candidate/PanePilot-1.0.0.47-Portable.zip' "$env:RUNNER_TEMP/app"
+          if ((Get-FileHash 'release-candidate/PanePilot-1.0.0.51-Portable.zip' -Algorithm SHA256).Hash -ne '25ee5ef5ae0e41a1615ec3b09ef8c3b062c5d30f5a3e5785cd334d95badbf3ba') { throw 'Release ZIP hash mismatch' }
+          Expand-Archive 'release-candidate/PanePilot-1.0.0.51-Portable.zip' "$env:RUNNER_TEMP/app"
           Expand-Archive 'release-prep/fixtures.zip' 'release-prep/fixtures'
           ./release-prep/Capture.ps1 "$env:RUNNER_TEMP/app/PanePilot" "$env:RUNNER_TEMP/shots"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           if-no-files-found: warn
-          name: panepilot-windows-47
+          name: panepilot-windows-51
           path: ${{ runner.temp }}/shots/
           retention-days: 2
