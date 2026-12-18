@@ -1,0 +1,2 @@
+- In Modern view, each pane now shows a volume slider next to its address whenever there’s room. Wider panes also show the percentage. The slider stays in sync with the player and the main mixer.
+- Fixed a narrow-window issue that could hide Menu and Settings. Commands that don’t fit are now available from the three-dot button.
