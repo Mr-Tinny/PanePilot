@@ -2,7 +2,7 @@
 
 **[panepilot.app](https://panepilot.app/)** · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
 
-**[Download PanePilot Portable 1.0.0.53 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.53/PanePilot-1.0.0.53-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.54 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.54/PanePilot-1.0.0.54-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
 
@@ -12,7 +12,7 @@ The [browser demo](https://panepilot.app/demo/) uses three sample clips. Downloa
 
 Modern puts **Add stream**, **Layouts**, the active pane’s volume, **Focus**, **Cast** and fullscreen at the top. Click a pane to select it. Its outline uses your theme’s accent color. Edit its address and press **Enter** to change the stream. **Ctrl+N** opens the separate link bar for a new pane.
 
-Right-click a page or click **⋯** on its header to adjust volume, listen, retry, focus, swap or rename it. Website commands appear under **Page options**. Open the top-right **☰** menu for File, Edit, View, Listen, Bookmarks and Help.
+Right-click a page or click **⋯** on its header to adjust volume, listen, retry, focus, swap or rename it. Website commands appear under **Page options**. Open the top-right **☰** menu for File, Edit, View, Listen, Bookmarks and Help. In narrow windows, use the three-dot button on the top toolbar to reach hidden commands, including Menu and Settings.
 
 Prefer the original toolbar and pane headers? Choose **Settings → Interface → Classic**. Switching keeps players open and your choice is saved on exit.
 
@@ -82,7 +82,7 @@ Open **⋯** on a pane and select the headphones, or use the headphones beside t
 
 Press **Ctrl+Shift** and a number from **1** to **9** on the top row to listen to that pane in windowed or fullscreen mode. Tap the same shortcut again to restore your mix. Hold the shortcut for at least 0.3 seconds to listen temporarily. Release the number to return to the previous mix or solo selection. In Classic, you can also hold the right mouse button on the headphones or the TV console's Listen button. Turn off **Settings → Shortcuts → Hold to Listen** if you prefer tap-only controls. Hold **Alt** to see the pane numbers.
 
-Set the level with the top slider, the pane’s right-click slider or a supported player volume control. The two controls share the same level. PanePilot keeps that level when a player reloads or tries to change it. Saved layouts keep their own volume levels. Switching Focus trades the main and selected pane levels. Other panes keep their levels.
+In Modern view, a volume slider appears beside the address when the pane has room. Wider panes also show the percentage. The pane slider, top slider, right-click menu and supported player controls stay in sync. PanePilot keeps that level when a player reloads or tries to change it. Saved layouts keep their own volume levels. Switching Focus trades the main and selected pane levels. Other panes keep their levels.
 
 Under **Settings → Volume memory**, choose how PanePilot restores levels when you open a page or enter a different address in a pane.
 
