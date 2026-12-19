@@ -1,0 +1,3 @@
+- Press F11 and move the pointer near the top of the screen or any pane to reveal every visible pane’s header at once. Edit an address, mute a stream or change its volume directly, even in a lower row.
+- Moving away hides the headers after the configured delay. Dragging a slider or using the pane menu keeps them open.
+- The change applies to Modern and Classic. Dedicated TV mode keeps its separate PC controls.
