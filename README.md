@@ -1,12 +1,12 @@
 # PanePilot
 
-**[panepilot.app](https://panepilot.app/)** · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
+**[panepilot.app](https://panepilot.app/)** · [Open PanePilot Web](https://panepilot.app/web/) · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
 
-**[Download PanePilot Portable 1.0.0.54 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.54/PanePilot-1.0.0.54-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.55 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.55/PanePilot-1.0.0.55-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
 
-The [browser demo](https://panepilot.app/demo/) uses three sample clips. Download the Windows x64 app to open your own links, pair a phone, or use a second display.
+The [browser demo](https://panepilot.app/demo/) uses three sample clips. Open [PanePilot Web](https://panepilot.app/web/) to watch your own streams in a browser. The Windows x64 app also supports phone controls and TV casting.
 
 ## Modern or Classic
 
@@ -157,6 +157,6 @@ Under **Settings**, clear **Use hardware acceleration**, close every PanePilot w
 
 In player fullscreen and F11, the pointer hides over the web player after 2.5 seconds of inactivity. Move the mouse to bring it back. Toggle this under **Settings → Mouse controls → Hide idle cursor in fullscreen**.
 
-In player fullscreen, click the speaker beside the title-bar volume slider to mute that pane. Click again to hear it at the same level. The title-bar controls sit above the picture in all three panes. In **F11** fullscreen, move the pointer near the top to reach the active pane’s speaker and slider. The controls stay visible while you drag. When **Audio follows Focus** controls the mix, the speaker shows the pane’s status.
+In player fullscreen, click the speaker beside the title-bar volume slider to mute that pane. Click again to hear it at the same level. The title-bar controls sit above the picture in all three panes. In **F11** fullscreen, move the pointer near the top of the screen or any pane to reveal the headers of every visible pane at once. Edit a stream address, mute a pane or drag its volume slider directly, including in the lower row. The headers stay visible while you drag or use a menu. This works in Modern and Classic. When **Audio follows Focus** controls the mix, the speaker shows the pane’s status.
 
 Choose **View → Fullscreen (theater mode)** or press **F11**. Move the pointer over the visible top edge of PanePilot to reveal the controls, even while typing in another app or using a second monitor. Hovering keeps keyboard focus in the app you’re using. Under **Settings → Fullscreen menu hide delay**, choose **Immediately**, **1.1 seconds (default)**, **3 seconds**, or **5 seconds**. The delay starts after you leave the controls. The menu stays visible while you drag the volume slider or use a dropdown. Hold **Alt** to see the pane numbers over the videos. Release **Alt** to hide the numbers. Choose **Focus** or press **Alt+1** through **Alt+9** on the number row to feature a stream. The same shortcuts work in windowed mode. See the assignments under **View** → **Focus pane**. Each stream keeps its number when you switch Focus or reopen the layout. A new pane takes the lowest free number. Hover near the vertical split and drag to resize the columns. With three streams, the two smaller videos meet in the middle of the right column. Press **Esc** or **F11** to return to your previous window and layout.
