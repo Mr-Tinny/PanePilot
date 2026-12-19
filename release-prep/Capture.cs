@@ -83,10 +83,29 @@ partial class WorkspaceCommandsTest {
         }
         if(example=="fullscreen"){
             var screen=Screen.FromControl(desk).Bounds;
-            Cursor.Position=new Point(screen.Left+screen.Width/2,screen.Top+screen.Height/2);
+            var away=new Point(screen.Left+screen.Width/5,screen.Bottom-90);
+            Cursor.Position=away;
             Call("SetTheater",true);
-            await Task.Delay(2300);
+            await Task.Delay(350);
             var overlay=(Form)Field(desk,"theaterControls");
+            Cursor.Position=new Point(screen.Left+screen.Width/5,screen.Top+8);
+            await WaitUntil(()=>overlay.Visible && overlay.Opacity>.99,"Top hover failed");
+            var headers=overlay.Controls.Cast<Control>().Where(c=>c.GetType().Name=="FullscreenHeader"&&c.Visible).ToList();
+            Check(headers.Count==panes.Count,"Expected all three pane headers");
+            foreach(var header in headers){
+                Check(header.Enabled&&header.Width>0&&header.Height>0,"Inactive header");
+                Check(((Control)Field(header,"Bar")).Visible,"Pane controls missing");
+            }
+            Cursor.Position=away;
+            await WaitUntil(()=>!overlay.Visible,"Toolbar did not fade on the video");
+            var lower=headers.OrderByDescending(c=>c.Top).First();
+            Check(lower.Top>screen.Height/3,"No lower row");
+            Cursor.Position=new Point(overlay.Left+lower.Left+lower.Width/2,overlay.Top+lower.Top+4);
+            await WaitUntil(()=>overlay.Visible&&overlay.Opacity>.99,"Lower pane hover failed");
+            Check(headers.All(c=>c.Visible),"Lower pane failed to reveal all headers");
+            Cursor.Position=away;
+            await WaitUntil(()=>!overlay.Visible,"Toolbar did not fade after leaving the lower pane");
+            Console.WriteLine("PASS All three Windows headers appeared from both top and lower row, then faded over the video.");
             Check(overlay == null || !overlay.Visible || overlay.Opacity < 0.03,"Fullscreen toolbar should be hidden");
         }
         await Task.Delay(300);
