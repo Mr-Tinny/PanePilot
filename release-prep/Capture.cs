@@ -146,5 +146,32 @@ partial class WorkspaceCommandsTest {
             }
             image.Save(Path.Combine(outdir,example+".png"),ImageFormat.Png);
         }
+        if(example=="sports"){
+            var settings=(ToolStripMenuItem)Field(desk,"preferences");
+            var quality=settings.DropDownItems.OfType<ToolStripMenuItem>().Single(item=>item.Text=="Stream quality");
+            var choices=quality.DropDownItems.OfType<ToolStripMenuItem>().ToArray();
+            Check((int)Field(desk,"streamQuality")==-1 && choices.Length==8,"Default stream quality");
+            var view=View(panes[0]);
+            await view.ExecuteScriptAsync(@"(()=>{
+                const v=document.createElement('video');
+                Object.defineProperty(v,'readyState',{value:3});
+                v.style.cssText='display:block;position:fixed;inset:0;width:320px;height:180px';
+                v.plyr={media:v,quality:480,options:{quality:[360,480,720,1080]}};
+                document.body.appendChild(v);
+                window.fixturePlayer=v.plyr;
+            })()");
+            await Task.Delay(1400);
+            Check(await view.ExecuteScriptAsync("window.fixturePlayer.quality")=="1080","Highest available on new player");
+            choices.Single(i=>i.Text=="Up to 720p").PerformClick();
+            await Task.Delay(1400);
+            Check(await view.ExecuteScriptAsync("window.fixturePlayer.quality")=="720","Apply 720p ceiling");
+            await view.ExecuteScriptAsync("window.fixturePlayer.quality=480;window.fixturePlayer.media.dispatchEvent(new Event('playing'))");
+            await Task.Delay(1000);
+            Check(await view.ExecuteScriptAsync("window.fixturePlayer.quality")=="480","Manual choice preserved");
+            choices.Single(i=>i.Text=="Use website default").PerformClick();
+            Check((int)Field(desk,"streamQuality")==0,"Website default command");
+            Console.WriteLine("PASS Windows stream quality menu, highest, 720p, manual override, website default");
+        }
+
     }
 }
