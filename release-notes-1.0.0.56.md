@@ -1,0 +1,3 @@
+- Choose Settings > Stream quality to set a starting resolution in all panes. Highest available is the default. You can set a limit from 360p to 4K or leave quality to the website.
+- On supported players, you can still change quality manually during playback. Changing volume or pausing a stream leaves the choice alone.
+- Support depends on the player and available resolutions. YouTube and Twitch menus may briefly appear. Multiple high-resolution streams can increase bandwidth and GPU use.
