@@ -2,7 +2,7 @@
 
 **[panepilot.app](https://panepilot.app/)** · [Open PanePilot Web](https://panepilot.app/web/) · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
 
-**[Download PanePilot Portable 1.0.0.55 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.55/PanePilot-1.0.0.55-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.56 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.56/PanePilot-1.0.0.56-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
 
@@ -75,6 +75,12 @@ If you tried the Cast preview, the public build uses your regular PanePilot sett
 Select a pane and enable **Settings → Auto-recover this pane**, or right-click the page and choose **Auto-recover** in Modern. Each pane starts with recovery off. Saved layouts and reopened sessions remember the setting.
 
 After five seconds of continuous buffering on a supported live video, PanePilot tries to resume at the live edge. If the video is still buffering five seconds later, it reloads that pane. The notice shows the attempt number. After five attempts, use **Retry stream** to try again. A site that requires a click to play after reloading will wait for you.
+
+## Starting stream quality
+
+In **Settings → Stream quality**, choose **Highest available** (the default), a resolution limit from 360p to 2160p, or **Use website default**. PanePilot applies the preference to open panes when you change it and to new streams as they load. If all available resolutions exceed the limit, it picks the lowest one.
+
+On supported players, you can still change quality manually while watching. Some players keep control of quality or remember your last choice. YouTube and Twitch may briefly show the settings menu. If several streams are buffering, try a lower limit.
 
 ## Pane volume controls
 
