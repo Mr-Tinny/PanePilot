@@ -61,7 +61,7 @@ partial class WorkspaceCommandsTest {
         int prior=Level(left).Value;
         await Drag(left,150,160,true);
         Check(Level(left).Value==prior+5&&context==before,"right wheel and context menu");
-        Setting("View","Lock layout").PerformClick();Call("Save");
+        Setting("View","Lock layout").PerformClick();Call("Save",false);
         Console.WriteLine("PASS optional gestures, native right click, directional Focus, maximize, restore, lock and right wheel.");
         var host=desk.GetType();var server=host.Assembly.GetType("PhoneServer");
         var adapter=server.GetNestedType("Adapter",BindingFlags.NonPublic);

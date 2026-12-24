@@ -134,7 +134,7 @@ partial class WorkspaceCommandsTest {
         Check(await View(main).ExecuteScriptAsync("getComputedStyle(slot).display!=='none'")=="true","site exception");
         Check(!(bool)Call("FilterAds",Mixer(main)),"page exception not applied");
         Setting("Settings","Transitions","Audio crossfade  150").PerformClick();
-        Call("Save");var doc=XElement.Load((string)Field(desk,"layout"));
+        Call("Save",false);var doc=XElement.Load((string)Field(desk,"layout"));
         Check((bool)doc.Attribute("wheelVolume")&&!(bool)doc.Attribute("animateLayout")&&(string)doc.Attribute("videoDoubleClick")=="Listen"&&(int)doc.Attribute("crossfadeMs")==150&&doc.Element("allowAds")!=null,"save controls");
         Setting("Settings","Ad blocking","Allow ads").PerformClick();
         Setting("Settings","Ad blocking","Block ads").PerformClick();
