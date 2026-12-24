@@ -8,7 +8,15 @@ Watch multiple streams side by side on Windows. Give each pane its own volume, s
 
 The [browser demo](https://panepilot.app/demo/) uses three sample clips. Open [PanePilot Web](https://panepilot.app/web/) to watch your own streams in a browser. The Windows x64 app also supports phone controls and TV casting.
 
-## Replay and picture in picture
+## PanePilot Web
+
+[Open the browser workspace](https://panepilot.app/web/) to add up to eight streams. Choose **Grid** for equal panes or **Focus** to feature a stream. In **Settings → View**, set the focused pane on the left or right. Search settings with **Ctrl+,** or the Settings button.
+
+For seekable direct videos and local files, use the **5** arrow to rewind and **Go live** or **Return** to catch up. The pane menu offers longer jumps and picture in picture in browsers that support it. Search for “health” to enable playback indicators for these videos. Use the original player’s controls for shared tabs and embedded sites.
+
+The optional **Send to PanePilot** extension and installation guide are available in the browser workspace. You can also add links or videos without an extension.
+
+## Windows replay and picture in picture
 
 Click the circular **5** arrow beside the address to rewind five seconds. Click again to go farther back. **Go live** catches up to a live broadcast. **Return** takes you back to the original position in a recording. The pane menu also offers 10, 15, 30 and 60 seconds.
 
