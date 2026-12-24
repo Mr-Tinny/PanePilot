@@ -2,11 +2,18 @@
 
 **[panepilot.app](https://panepilot.app/)** · [Open PanePilot Web](https://panepilot.app/web/) · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
 
-**[Download PanePilot Portable 1.0.0.59 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.59/PanePilot-1.0.0.59-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.60 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.60/PanePilot-1.0.0.60-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
 
 The [browser demo](https://panepilot.app/demo/) uses three sample clips. Open [PanePilot Web](https://panepilot.app/web/) to watch your own streams in a browser. The Windows x64 app also supports phone controls and TV casting.
+
+## New in [Windows 1.0.0.60](https://github.com/Mr-Tinny/PanePilot/releases/tag/portable-v1.0.0.60)
+
+- Hover over a volume slider and scroll to change just that pane by five percentage points per notch. No click is needed.
+- Use the **star** beside Cast in Modern to open, save or manage bookmarks.
+- Under **Settings**, choose which toolbar controls to show and customize shortcuts for 15 commands. **Always on top** starts off and remembers your choice.
+- Open **Help → What’s new** for a tour or **Help → Performance monitor** to check CPU, private memory and GPU usage where Windows counters are available.
 
 ## PanePilot Web
 
@@ -20,6 +27,8 @@ The optional **Send to PanePilot** extension and installation guide are availabl
 
 Click the circular **5** arrow beside the address to rewind five seconds. Click again to go farther back. **Go live** catches up to a live broadcast. **Return** takes you back to the original position in a recording. The pane menu also offers 10, 15, 30 and 60 seconds.
 
+Automatic recovery waits during replay. If the player reports no rewind history, the replay button dims. On supported live players, **Go live** shows the estimated delay.
+
 Replay uses the player’s own rewind history. PanePilot does not record streams. On DAZN, a matching player control can provide replay. If the available step is ten seconds, PanePilot tells you. Availability varies by player and event.
 
 Choose **View → Picture in picture** or use the pane menu to move a stream into a resizable, always-on-top window. Choose **Return** or close that window to restore the pane.
@@ -28,9 +37,11 @@ Choose **View → Picture in picture** or use the pane menu to move a stream int
 
 Press **Ctrl+,** to search settings and layout profiles. Try “4 streams large”, “resolution” or “health”. Optional **Show stream health indicators** starts off. Green means playing, amber means loading or buffering, red means stalled or failed, and gray means paused, ended or unknown.
 
+Hover over the health indicator to see resolution, buffered time and dropped frames when available. The settings center also groups options by category. Resetting interface and playback preferences keeps your bookmarks and saved layouts.
+
 ## Modern or Classic
 
-Modern puts **Add stream**, **Layouts**, the active pane’s volume, **Focus**, **Cast** and fullscreen at the top. Click a pane to select it. Its outline uses your theme’s accent color. Edit its address and press **Enter** to change the stream. **Ctrl+N** opens the separate link bar for a new pane.
+Modern puts **Add stream**, **Layouts**, the active pane’s volume, **Focus**, **Bookmarks**, **Cast** and fullscreen at the top. Click a pane to select it. Its outline uses your theme’s accent color. Edit its address and press **Enter** to change the stream. **Ctrl+N** opens the separate link bar for a new pane.
 
 Right-click a page or click **⋯** on its header to adjust volume, listen, retry, focus, swap or rename it. Website commands appear under **Page options**. Open the top-right **☰** menu for File, Edit, View, Listen, Bookmarks and Help. In narrow windows, use the three-dot button on the top toolbar to reach hidden commands, including Menu and Settings.
 
@@ -82,7 +93,7 @@ Hold **Alt** to see numbers and player names. Use **Alt+1** through **Alt+9** to
 
 ## Update a portable copy
 
-In 1.0.0.59, **Update available** appears at the right of the toolbar and hides in fullscreen. Click the link to download the new ZIP in your browser, then select it in PanePilot. The app verifies the ZIP and helps extract it into a new folder. Launch the new copy yourself and update any shortcuts that point to the old folder.
+Starting with 1.0.0.59, **Update available** appears at the right of the toolbar and hides in fullscreen. Click the link to download the new ZIP in your browser, then select it in PanePilot. The app verifies the ZIP and helps extract it into a new folder. Launch the new copy yourself and update any shortcuts that point to the old folder.
 
 **Help → Test updates** checks the public feed and shows a test reminder for 12 seconds. Click it and choose **Verify ZIP only** to check a downloaded release without installing it.
 
@@ -97,6 +108,12 @@ In 1.0.0.59, **Update available** appears at the right of the toolbar and hides 
 5. Launch your usual shortcut. The title bar shows the running version.
 
 If you tried the Cast preview, the public build uses your regular PanePilot settings and sign-ins. The preview profile stays separate. The portable app requires Microsoft Edge WebView2. Keep all nine files from the ZIP together, including **CASTING.txt**.
+
+## Restore a workspace
+
+With **Settings → Reopen previous panes at startup** enabled, PanePilot saves changes locally every 15 seconds. After an interruption, reopen the app to recover your links, pane positions and volume levels. Each site controls the playback position. Turn off that setting to stop saving open panes for the next launch.
+
+For common connection failures and missing pages, you can retry, reload or open the address in your browser.
 
 ## Recover a buffering stream
 
@@ -130,7 +147,7 @@ If nothing matches, a new pane starts at your default volume. A replacement keep
 
 Under **Settings → Transitions**, choose instant, 150 ms, 300 ms (default), or 500 ms for Focus and Listen. Crossfades work with supported media players. Slider changes and manual mute still take effect immediately. Turn **Animate Focus and swaps** off for instant layout changes.
 
-**Settings → Mouse controls** lets the wheel change volume in 5% steps over a pane title or speaker. This starts off. **Double-click video** keeps the website’s default action until you choose Focus, Maximize, or Listen. Double-click again to return. Press Esc to restore a maximized pane. Sites with custom video controls may handle the clicks themselves. Lock layout keeps Listen available.
+**Settings → Mouse controls → Scroll over volume bars** starts on. Scroll up or down over a slider to adjust that pane in 5% steps. **Scroll over title or speaker for volume** is a separate option that starts off. **Double-click video** keeps the website’s default action until you choose Focus, Maximize, or Listen. Double-click again to return. Press Esc to restore a maximized pane. Sites with custom video controls may handle the clicks themselves. Lock layout keeps Listen available.
 
 Enable **Right-button gestures** under **Settings → Mouse controls** to control a pane over its video. Hold the right button and drag toward another pane to focus it, swipe up to maximize, swipe down to restore, or scroll to adjust volume in 5% steps. A normal right-click opens the page menu. Layout lock prevents movement and leaves volume control available.
 
@@ -139,7 +156,7 @@ Enable **Right-button gestures** under **Settings → Mouse controls** to contro
 1. Connect your phone and PC to the same trusted home network. The PC can use Wi-Fi or Ethernet.
 2. Open **Cast → Phone remote** on the PC, select your connection, and choose **Start pairing**. If Windows prompts, allow access on private networks only.
 3. Scan the QR code with your phone camera within five minutes. Keep the code private. One phone can connect at a time, with no installation.
-4. Use the phone to change pane volumes, mute, Listen, Focus, maximize, tile, or toggle fullscreen. Select **Cast → Disconnect phone** on the PC to end the session.
+4. Use the phone to replay, return, switch layouts, adjust volume, mute, Listen, Focus, maximize or toggle fullscreen. Turn on stream health indicators on the PC to see pane status on the phone. Select **Cast → Disconnect phone** on the PC to end the session.
 
 The phone's **Reconnect automatically** switch starts on. After a temporary Wi-Fi interruption, the remote requests the current controls again without replaying earlier actions. Keep the tab open. If the session expires or your PC changes its network address, pair again.
 

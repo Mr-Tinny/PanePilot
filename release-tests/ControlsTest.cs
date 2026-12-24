@@ -118,7 +118,7 @@ partial class WorkspaceCommandsTest {
             Check(!(bool)Field(desk,"theater")&&desk.Bounds==before&&desk.MainMenuStrip.Visible&&desk.Controls.Contains(desk.MainMenuStrip),"TV return");
             Console.WriteLine("PASS extended display mode, primary controls, playback continuity, mute, volume, listen, Focus, Fill TV and close.");
         }else Console.WriteLine("No extended display on this runner.");
-        Call("Save");
+        Call("Save",false);
         var doc=XElement.Load((string)Field(desk,"layout"));
         Check((bool)doc.Attribute("extendedFocus")&&(bool)doc.Attribute("holdListen")&&(bool)doc.Attribute("dedicatedTV")&&!(bool)doc.Attribute("idleCursor")&&(string)doc.Attribute("volumeMemory")=="Smart","preferences");
     }
