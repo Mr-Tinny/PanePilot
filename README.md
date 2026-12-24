@@ -2,11 +2,23 @@
 
 **[panepilot.app](https://panepilot.app/)** · [Open PanePilot Web](https://panepilot.app/web/) · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
 
-**[Download PanePilot Portable 1.0.0.56 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.56/PanePilot-1.0.0.56-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.59 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.59/PanePilot-1.0.0.59-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
 
 The [browser demo](https://panepilot.app/demo/) uses three sample clips. Open [PanePilot Web](https://panepilot.app/web/) to watch your own streams in a browser. The Windows x64 app also supports phone controls and TV casting.
+
+## Replay and picture in picture
+
+Click the circular **5** arrow beside the address to rewind five seconds. Click again to go farther back. **Go live** catches up to a live broadcast. **Return** takes you back to the original position in a recording. The pane menu also offers 10, 15, 30 and 60 seconds.
+
+Replay uses the player’s own rewind history. PanePilot does not record streams. On DAZN, a matching player control can provide replay. If the available step is ten seconds, PanePilot tells you. Availability varies by player and event.
+
+Choose **View → Picture in picture** or use the pane menu to move a stream into a resizable, always-on-top window. Choose **Return** or close that window to restore the pane.
+
+## Find a setting
+
+Press **Ctrl+,** to search settings and layout profiles. Try “4 streams large”, “resolution” or “health”. Optional **Show stream health indicators** starts off. Green means playing, amber means loading or buffering, red means stalled or failed, and gray means paused, ended or unknown.
 
 ## Modern or Classic
 
@@ -26,7 +38,9 @@ The `PanePilotSetup.exe` and `PanePilot.exe` files listed in the repository root
 
 ## Automatic tiling
 
-On a wide screen, two streams sit side by side and the third joins a stack on the right. Two streams stack vertically on a tall screen. Larger groups fill a grid. Resizing the window or closing a stream refits the visible panes.
+Under **Layouts → Automatic layouts**, set a preference for each stream count from two to nine. With four streams, choose a 2×2 grid or place one large pane on either side with three stacked opposite. Select the main stream before choosing a large-pane layout.
+
+By default on a wide screen, two streams sit side by side and the third joins a stack on the right. Two streams stack vertically on a tall screen. Larger groups fill a grid. Resizing the window or closing a stream refits the visible panes.
 
 Drag the divider to adjust a split. Choose **Focus** to enlarge one stream and **Exit focus** to return. For manual placement, resize a pane or choose **View → Cascade panes**. Select **Tile** or add a stream to resume automatic tiling. Saved layouts preserve the pane order and split.
 
@@ -59,6 +73,12 @@ Choose **Add stream** in Modern or **Open multiple streams** in Classic to paste
 Hold **Alt** to see numbers and player names. Use **Alt+1** through **Alt+9** to focus a numbered pane. To limit shortcuts to the first three panes, turn off **Settings → Shortcuts → Enable Alt+4 through Alt+9**. You can change a name under **Edit → Rename pane**. Saved layouts and reopened sessions remember the names.
 
 ## Update a portable copy
+
+In 1.0.0.59, **Update available** appears at the right of the toolbar and hides in fullscreen. Click the link to download the new ZIP in your browser, then select it in PanePilot. The app verifies the ZIP and helps extract it into a new folder. Launch the new copy yourself and update any shortcuts that point to the old folder.
+
+**Help → Test updates** checks the public feed and shows a test reminder for 12 seconds. Click it and choose **Verify ZIP only** to check a downloaded release without installing it.
+
+### Manual update in the same folder
 
 1. Download the portable ZIP from the latest release. Version 1.0.0.20 and later can also open the release page from an update notice.
 2. If you want your open panes back, make sure **Settings → Reopen previous panes at startup** is enabled before closing PanePilot.
