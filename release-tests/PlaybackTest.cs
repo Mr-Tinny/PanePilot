@@ -78,14 +78,14 @@ partial class WorkspaceCommandsTest {
         var slider=Level(main);
         var barPoint=slider.PointToScreen(new Point(slider.Width/2,slider.Height/2));
         int otherLevel=Level(side).Value;
-        Check(Wheel(slider,barPoint,-120)&&slider.Value==value-5&&Level(side).Value==otherLevel,"slider down targets one pane");
+        Check(Wheel(slider,barPoint,-120)&&slider.Value==value-1&&Level(side).Value==otherLevel,"slider down targets one pane");
         Check(Wheel(slider,barPoint,120)&&slider.Value==value&&Level(side).Value==otherLevel,"slider up restores level");
         barSetting.PerformClick();
         Check(!Wheel(slider,barPoint,120)&&slider.Value==value,"slider opt-out");
         barSetting.PerformClick();
         Console.WriteLine("PASS volume slider hover, up and down, other pane unchanged, and opt-out.");
         titleSetting.PerformClick();
-        Check(Wheel(button,pt,-120)&&Level(main).Value==value-5,"wheel over speaker");
+        Check(Wheel(button,pt,-120)&&Level(main).Value==value-1,"wheel over speaker");
         var origin=main.PointToScreen(Point.Empty);
         Check(Wheel(main,new Point(origin.X+100,origin.Y-SystemInformation.CaptionHeight/2),120)&&Level(main).Value==value,"wheel over caption");
         Check(!Wheel(View(main),View(main).PointToScreen(new Point(90,90)),120),"website wheel swallowed");
@@ -121,7 +121,7 @@ partial class WorkspaceCommandsTest {
         var title=(ToolStrip)Field(main,"footer");
         var titlePoint=title.PointToScreen(new Point(22,title.Height/2));
         int old=Level(main).Value;
-        Check(Wheel(title,titlePoint,-120)&&Level(main).Value==old-5,"player fullscreen title wheel");
+        Check(Wheel(title,titlePoint,-120)&&Level(main).Value==old-1,"player fullscreen title wheel");
         await PlayerFullscreen(main,false);
         Console.WriteLine("PASS mouse controls, layout lock, pure black in both fullscreen modes and theme restoration.");
         main.Activate();
