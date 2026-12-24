@@ -2,15 +2,18 @@
 
 **[panepilot.app](https://panepilot.app/)** · [Open PanePilot Web](https://panepilot.app/web/) · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
 
-**[Download PanePilot Portable 1.0.0.60 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.60/PanePilot-1.0.0.60-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.61 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.61/PanePilot-1.0.0.61-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
 
 The [browser demo](https://panepilot.app/demo/) uses three sample clips. Open [PanePilot Web](https://panepilot.app/web/) to watch your own streams in a browser. The Windows x64 app also supports phone controls and TV casting.
 
-## New in [Windows 1.0.0.60](https://github.com/Mr-Tinny/PanePilot/releases/tag/portable-v1.0.0.60)
+## Volume controls in [Windows 1.0.0.61](https://github.com/Mr-Tinny/PanePilot/releases/tag/portable-v1.0.0.61)
 
-- Hover over a volume slider and scroll to change just that pane by five percentage points per notch. No click is needed.
+- Hover over a volume slider and scroll to change just that pane by one percentage point per notch. No click is needed. Optional title, speaker and right-button scrolling use the same 1% step.
+
+## Toolbar and settings
+
 - Use the **star** beside Cast in Modern to open, save or manage bookmarks.
 - Under **Settings**, choose which toolbar controls to show and customize shortcuts for 15 commands. **Always on top** starts off and remembers your choice.
 - Open **Help → What’s new** for a tour or **Help → Performance monitor** to check CPU, private memory and GPU usage where Windows counters are available.
@@ -147,9 +150,9 @@ If nothing matches, a new pane starts at your default volume. A replacement keep
 
 Under **Settings → Transitions**, choose instant, 150 ms, 300 ms (default), or 500 ms for Focus and Listen. Crossfades work with supported media players. Slider changes and manual mute still take effect immediately. Turn **Animate Focus and swaps** off for instant layout changes.
 
-**Settings → Mouse controls → Scroll over volume bars** starts on. Scroll up or down over a slider to adjust that pane in 5% steps. **Scroll over title or speaker for volume** is a separate option that starts off. **Double-click video** keeps the website’s default action until you choose Focus, Maximize, or Listen. Double-click again to return. Press Esc to restore a maximized pane. Sites with custom video controls may handle the clicks themselves. Lock layout keeps Listen available.
+**Settings → Mouse controls → Scroll over volume bars** starts on. Scroll up or down over a slider to adjust that pane in 1% steps. **Scroll over title or speaker for volume** is a separate option that starts off. **Double-click video** keeps the website’s default action until you choose Focus, Maximize, or Listen. Double-click again to return. Press Esc to restore a maximized pane. Sites with custom video controls may handle the clicks themselves. Lock layout keeps Listen available.
 
-Enable **Right-button gestures** under **Settings → Mouse controls** to control a pane over its video. Hold the right button and drag toward another pane to focus it, swipe up to maximize, swipe down to restore, or scroll to adjust volume in 5% steps. A normal right-click opens the page menu. Layout lock prevents movement and leaves volume control available.
+Enable **Right-button gestures** under **Settings → Mouse controls** to control a pane over its video. Hold the right button and drag toward another pane to focus it, swipe up to maximize, swipe down to restore, or scroll to adjust volume in 1% steps. A normal right-click opens the page menu. Layout lock prevents movement and leaves volume control available.
 
 ## Control PanePilot from a phone
 
