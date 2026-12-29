@@ -2,13 +2,21 @@
 
 **[panepilot.app](https://panepilot.app/)** · [Open PanePilot Web](https://panepilot.app/web/) · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
 
-**[Download PanePilot Portable 1.0.0.61 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.61/PanePilot-1.0.0.61-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.68 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.68/PanePilot-1.0.0.68-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
 
 The [browser demo](https://panepilot.app/demo/) uses three sample clips. Open [PanePilot Web](https://panepilot.app/web/) to watch your own streams in a browser. The Windows x64 app also supports phone controls and TV casting.
 
-## Volume controls in [Windows 1.0.0.61](https://github.com/Mr-Tinny/PanePilot/releases/tag/portable-v1.0.0.61)
+## [Auto Switch for Windows (Beta)](https://github.com/Mr-Tinny/PanePilot/releases/tag/portable-v1.0.0.68)
+
+Open two or more playing streams. Choose **Menu → Listen → Auto Switch** or use **Listen** in Classic. Check the panes, drag your preferred game to the top and choose **Start**.
+
+- Turn on **Move Focus with audio** to switch both the picture and sound. **Return to original stream** brings back your preferred game when coverage resumes. If the two games are both on break, PanePilot waits for confirmed coverage.
+- For local sports recognition, enable **Analyze sports video** and choose **Quick**. On first use, PanePilot asks to download an 89 MB model from Hugging Face. It verifies the model and analyzes video on your PC. Keep players visible. Quick uses more CPU.
+- Detection can be late or wrong. Interviews and long, steady shots can be hard to classify. Protected players may provide only player signals. Use **Listen → Break status and corrections** to correct a pane. Manual Listen or Focus stops Auto Switch.
+
+## Volume controls
 
 - Hover over a volume slider and scroll to change just that pane by one percentage point per notch. No click is needed. Optional title, speaker and right-button scrolling use the same 1% step.
 
