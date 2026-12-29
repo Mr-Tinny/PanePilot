@@ -58,6 +58,13 @@ try {
             if ($LASTEXITCODE -ne 0) { throw "Discord audio preference failed for $state on $Version" }
         }
     }
+    if ($Version -eq [version]'1.0.0.68') {
+        $probe = Join-Path $app 'Verify-AutoSwitch.exe'
+        & $compiler /nologo /target:exe /platform:x64 /r:System.Drawing.dll "/out:$probe" (Join-Path $PSScriptRoot 'Verify-AutoSwitch.cs')
+        if ($LASTEXITCODE) { throw 'Auto Switch verification failed to compile' }
+        & $probe
+        if ($LASTEXITCODE) { throw 'Auto Switch runtime verification failed' }
+    }
 } finally {
     # Only remove this run's direct child of the working directory.
     $resolved = Resolve-Path -LiteralPath $scratch -ErrorAction SilentlyContinue
