@@ -2,13 +2,13 @@
 
 **[panepilot.app](https://panepilot.app/)** · [Open PanePilot Web](https://panepilot.app/web/) · [Try the interactive demo](https://panepilot.app/demo/) · [Quick start](https://panepilot.app/#setup)
 
-**[Download PanePilot Portable 1.0.0.70 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.70/PanePilot-1.0.0.70-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
+**[Download PanePilot Portable 1.0.0.71 for Windows (ZIP)](https://github.com/Mr-Tinny/PanePilot/releases/download/portable-v1.0.0.71/PanePilot-1.0.0.71-Portable.zip)** · [Latest release](https://github.com/Mr-Tinny/PanePilot/releases/latest)
 
 Watch multiple streams side by side on Windows. Give each pane its own volume, switch the main view without changing what you hear, or send the layout to a TV and control it from your phone.
 
 The [browser demo](https://panepilot.app/demo/) uses three sample clips. Open [PanePilot Web](https://panepilot.app/web/) to watch your own streams in a browser. The Windows x64 app also supports phone controls and TV casting.
 
-## [Auto Switch for Windows (Beta)](https://github.com/Mr-Tinny/PanePilot/releases/tag/portable-v1.0.0.70)
+## [Auto Switch for Windows (Beta)](https://github.com/Mr-Tinny/PanePilot/releases/tag/portable-v1.0.0.71)
 
 Open two or more playing streams. Choose **Menu → Listen → Auto Switch** or use **Listen** in Classic. Check the panes, drag your preferred game to the top and choose **Start**.
 
@@ -16,7 +16,7 @@ Open two or more playing streams. Choose **Menu → Listen → Auto Switch** or 
 - An amber **AD** appears in the upper right of a monitored pane during a detected or manually marked commercial. Toggle it under **Listen → Show AD badge**. Hiding it leaves Auto Switch running.
 - Use **Listen → Test switch for 6 seconds** with two ready games to check the handoff. This leaves the ad indicators alone. The first stream returns when it is safe.
 - For local sports recognition, enable **Analyze sports video** and choose **Quick**. On first use, PanePilot asks to download an 89 MB model from Hugging Face. It verifies the model and analyzes video on your PC. Keep players visible. Quick uses more CPU.
-- Quick compares the camera view and scoreboard with the original game to reduce early returns during sports promos. A confirmed original can return immediately if the other pane goes to ads.
+- Quick compares recurring camera views, broadcast graphics and scoreboard readings to help distinguish edited highlights from sports promos. Sustained play can confirm a return after a camera change. A confirmed original can return immediately if the other pane goes to ads.
 - **Ctrl+F9** marks a commercial on the listening pane. **Ctrl+F10** marks the last manually flagged game back. You can change both shortcuts in Settings. A forgotten mark expires after two minutes.
 - **Listen → Share Auto Switch corrections** is off by default. Optional manual feedback uses seven coarse values and excludes pictures, audio, URLs, titles and account or device IDs. [Privacy details](https://panepilot.app/privacy/#corrections)
 - Detection can be late or wrong. Interviews and long, steady shots can be hard to classify. Protected and cropped video depend on player signals. Unmarked commercials may be missed. **Listen → Break status and corrections** shows detection mode, readiness and break count. Use it to correct a missed or mistaken break. Manual Listen or Focus stops Auto Switch.
