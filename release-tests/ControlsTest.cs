@@ -32,6 +32,50 @@ partial class WorkspaceCommandsTest {
         Check(read("https://kick.com/two")==91,"channel isolation");
         Console.WriteLine("PASS smart memory, site fallback, independent channels, exact addresses and volume zero.");
     }
+    static void CheckAdBadge(Form a,Form b){
+        var first=Mixer(a);
+        var second=Mixer(b);
+        var panes=(IList)Activator.CreateInstance(Field(desk,"switchOrder").GetType());
+        panes.Add(first);panes.Add(second);
+        var badge=(Control)Field(first,"Badge");
+        var other=(Control)Field(second,"Badge");
+        Check(!badge.Visible&&!other.Visible,"Unexpected badge before switching");
+        var menu=(ToolStripMenuItem)Field(desk,"listenMenu");
+        Call("StartSwitch",panes,false,false,true,10000);
+        try{
+            var id=Guid.NewGuid().ToString("N");
+            Action<object,string> report=(m,status)=>Call("SwitchSignal",m,new string[]{"switch",Field(Field(m,"Media"),"Epoch").ToString(),id,"230400",status,"protected"});
+            for(int i=0;i<3;i++){report(first,"playing");report(second,"playing");}
+            report(first,"ad-label");
+            Call("CheckSwitch");
+            Call("FinishFades");
+            Check(Field(desk,"listening")==second&&View(a).CoreWebView2.IsMuted&&!View(b).CoreWebView2.IsMuted,"ad cue should switch audio to the other pane");
+            Check(badge.Visible&&badge.Text=="AD"&&!other.Visible&&View(a).Bounds.Contains(badge.Bounds),"AD indicator on wrong pane");
+            Check(badge.Parent==View(a).Parent&&badge.Parent.Controls.GetChildIndex(badge)<badge.Parent.Controls.GetChildIndex(View(a)),"AD behind WebView");
+            Call("ListPanes",menu,true);
+            var toggle=menu.DropDownItems.OfType<ToolStripMenuItem>().Single(i=>i.Text=="Show AD badge");
+            Check(toggle.Checked,"badge default");
+            toggle.PerformClick();
+            Check(!badge.Visible&&Field(desk,"listening")==second,"hiding indicator interrupted switching");
+            var state=new XElement("test");
+            Call("SavePreferences",state);
+            Check((bool?)state.Attribute("showAdBadges")==false,"indicator setting not saved");
+            Call("ListPanes",menu,true);
+            menu.DropDownItems.OfType<ToolStripMenuItem>().Single(i=>i.Text=="Show AD badge").PerformClick();
+            Check(badge.Visible,"missing badge during break");
+            report(second,"ad-cue");
+            Call("CheckSwitch");
+            Check(badge.Visible&&other.Visible,"overlap indicators");
+            for(int i=0;i<3;i++)report(first,"playing");
+            Call("CheckSwitch");
+            Check(!badge.Visible&&other.Visible&&Field(desk,"listening")==second,"wrong badge during protected-video confirmation");
+            Call("MarkSwitch",first,false);
+            Call("CheckSwitch");
+            Check(Field(desk,"listening")==first&&other.Visible,"manual confirmation during overlapping breaks");
+        }finally{Call("StopSwitch",true);Call("FinishFades");}
+        Check(!badge.Visible&&!other.Visible&&Field(desk,"listening")==null,"badges or audio selection left on after stopping");
+        Console.WriteLine("PASS packaged Auto Switch with simulated player signals, two WebViews, audio, AD badges, toggle, persistence and overlapping breaks.");
+    }
     static async Task TestControls(){
         CheckMemory();
         var seen=new System.Collections.Generic.HashSet<Form>();
@@ -40,6 +84,7 @@ partial class WorkspaceCommandsTest {
         var b=Open("wide",new Rectangle(510,0,460,350),20,false);
         await Ready(a);await Ready(b);
         Setting("Settings","Transitions","Instant").PerformClick();
+        if(desk.GetType().Assembly.GetName().Version>=new Version(1,0,0,69))CheckAdBadge(a,b);
         Setting("Settings","Transitions","Animate").PerformClick();
         Call("TilePages");
         Put(Mixer(b),"FocusNumber",9);
